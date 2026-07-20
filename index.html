@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#141B17">
+<title>從聆聽者到創作者｜SUNO 音樂創作三層認知鷹架平台</title>
+<meta name="description" content="三層認知鷹架，解決「概念具象化困境」——讓零音樂背景的學生用 SUNO 寫出自己的歌。9 大主題、180 個子題、免英打提示詞產生器。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#141B17;
+  --ink:#25231E; --muted:#6E695D; --line:#E4E0D3;
+  --paper:#F6F4ED; --card:#FFFFFF;
+  --brand:#26503F; --brand-d:#1B4031; --teal:#2E6E52;
+  --gold:#A8895A; --gold-d:#C9AC7E;
+  --grad:linear-gradient(135deg,var(--brand),var(--brand-d));
+  --radius:18px;
+  --shadow:0 12px 32px rgba(37,35,30,.10);
+  --shadow-sm:0 4px 14px rgba(37,35,30,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-text-size-adjust:100%}
+.disp{font-family:'Noto Serif TC','Noto Sans TC',serif}
+.mono{font-family:'IBM Plex Mono','Noto Sans TC',monospace}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{max-width:100%}
+::selection{background:#DCE3D3}
+
+/* ===== 進場動畫 ===== */
+.rise{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rise.in{opacity:1;transform:none}
+
+/* ===== 頂部導覽 ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 20px;background:rgba(246,244,237,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.topbar .logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:16px;text-decoration:none;color:var(--ink)}
+.topbar .logo .disc{width:30px;height:30px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-size:15px}
+.topbar nav{display:flex;gap:4px}
+.topbar nav a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;padding:8px 13px;border-radius:999px;transition:.15s}
+.topbar nav a:hover{background:#ECE9DE;color:var(--brand-d)}
+@media(max-width:640px){.topbar nav{display:none}}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;color:#EDE9DD;text-align:center;
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(168,137,90,.16),transparent 60%),
+    linear-gradient(160deg,#141B17 0%,#1B2620 58%,#223128 100%);
+  padding:76px 22px 92px}
+.hero .notes span{position:absolute;color:rgba(255,255,255,.15);font-size:26px;animation:breathe 8s ease-in-out infinite;pointer-events:none}
+.hero .notes span:nth-child(even){animation-duration:9.5s}
+@keyframes breathe{0%,100%{opacity:.06;transform:translateY(0) scale(.9)}50%{opacity:.22;transform:translateY(-16px) scale(1.08)}}
+.hero .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.42em;color:var(--gold-d);margin-bottom:16px;font-weight:500}
+.hero h1{font-size:clamp(38px,8vw,66px);font-weight:600;letter-spacing:.06em;line-height:1.25}
+.hero h1 .sub-line{display:block;font-family:'Noto Sans TC';font-size:clamp(15px,2.6vw,19px);letter-spacing:.14em;color:#C8C3B4;margin-top:12px;font-weight:500}
+.hero .tag{margin:20px auto 0;max-width:560px;font-size:clamp(15px,2.6vw,18px);color:#E3DFD2}
+.hero .tag b{color:var(--gold-d);font-weight:700}
+.cta{margin-top:32px;display:inline-flex;align-items:center;gap:10px;background:#EFE9D8;color:#1F2B24;font-weight:900;font-size:18px;
+  padding:16px 36px;border-radius:999px;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(0,0,0,.38)}
+.cta:active{transform:scale(.98)}
+.eq{display:flex;gap:5px;justify-content:center;align-items:flex-end;height:44px;margin-top:38px}
+.eq i{width:5px;border-radius:3px;background:var(--gold);animation:eq 1.1s ease-in-out infinite alternate;opacity:.75}
+@keyframes eq{from{height:14%}to{height:100%}}
+.hero .stats{margin-top:34px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero .stats span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 16px;font-size:13.5px;color:#CFCCC0;
+  backdrop-filter:blur(6px)}
+.hero .stats b{color:#F1EDE1;font-weight:900;margin-right:4px;font-size:15px}
+
+/* ===== 三層導覽（怎麼玩） ===== */
+.how{max-width:1080px;margin:-46px auto 0;padding:0 20px;position:relative;z-index:5}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.how-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 20px;border-top:4px solid var(--gold);position:relative}
+.how-card .layer{font-size:11.5px;letter-spacing:.18em;font-weight:700;color:var(--muted)}
+.how-card h3{font-family:'Noto Serif TC',serif;font-weight:600;font-size:22px;margin:6px 0 4px}
+.how-card p{font-size:13.5px;color:var(--muted);line-height:1.6}
+.how-card .q{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;background:#F0EDE2;color:var(--brand-d)}
+@media(max-width:760px){.how-grid{grid-template-columns:1fr}}
+
+/* ===== 步驟區塊 ===== */
+.step{max-width:1080px;margin:0 auto;padding:70px 20px 10px;scroll-margin-top:70px}
+.step-head{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.step-badge{flex:none;width:56px;height:56px;border-radius:16px;background:var(--grad);color:#F1EDE1;display:grid;place-items:center;
+  font-family:'IBM Plex Mono';font-weight:500;font-size:20px;box-shadow:0 8px 20px rgba(27,64,49,.25)}
+.step-head h2{font-family:'Noto Serif TC',serif;font-weight:600;font-size:clamp(24px,4.4vw,34px);line-height:1.3}
+.step-head .en{display:block;font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.28em;color:var(--gold);font-weight:500;margin-bottom:2px}
+.step-lede{color:var(--muted);font-size:15.5px;margin:6px 0 26px;max-width:640px}
+.step-lede b{color:var(--brand-d)}
+
+/* ===== 第一步：書房（書架＋目錄＋說明） ===== */
+#step1{max-width:1200px;padding-top:36px}
+.library{display:grid;grid-template-columns:240px 1fr 300px;gap:16px;align-items:stretch}
+.shelf{display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow-sm)}
+.shelf .shelf-label{display:block;flex:none;font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--muted);margin:0 6px 8px}
+.shelf-item{flex:1;display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:7px 11px;border-radius:12px;border:1.5px solid transparent;transition:.13s;min-height:42px;position:relative}
+.shelf-item:hover{background:#F3F0E7;border-color:var(--line)}
+.shelf-item .ico{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#F1EEE4;border:1px solid var(--line);color:var(--brand-d)}
+.shelf-item .ico svg{width:16px;height:16px}
+.shelf-item h3{font-size:15px;font-weight:700;line-height:1.35}
+.shelf-item h3 .no{display:block;font-family:'IBM Plex Mono';font-size:11px;font-weight:500;color:var(--gold);margin-bottom:1px}
+.shelf-item.active{background:var(--grad);border-color:transparent;color:#F1EDE1}
+.shelf-item.active h3{color:#F1EDE1}
+.shelf-item.active h3 .no{color:var(--gold-d)}
+.shelf-item.active .ico{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:var(--gold-d)}
+.shelf-item .picked{display:none;position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--teal);font-weight:900}
+.shelf-item.has-choice .picked{display:inline}
+.shelf-item.active .picked{color:#C4DCC6}
+
+.catalog{background:#FCFAF4;border:1.5px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm)}
+.cat-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px dashed var(--line)}
+.cat-head>svg{width:26px;height:26px;color:var(--brand-d);flex:none}
+.cat-head h4{font-family:'Noto Serif TC',serif;font-weight:600;font-size:21px;line-height:1.35}
+.cat-head h4 small{font-family:'Noto Sans TC';font-size:13px;font-weight:400;color:var(--muted);margin-left:8px}
+.cat-list{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0;padding:0}
+.cat-list li{display:flex;gap:9px;align-items:center;padding:9px 11px;border-radius:12px;border:1.5px solid var(--line);cursor:pointer;transition:.13s;background:#fff}
+.cat-list li:hover{border-color:var(--brand);transform:translateX(3px)}
+.cat-list li .code{flex:none;font-family:'IBM Plex Mono';font-size:11.5px;font-weight:500;color:var(--brand-d);background:#EDEAE0;border-radius:7px;padding:3px 7px}
+.cat-list li b{display:block;font-weight:700;font-size:14px;line-height:1.4}
+.cat-list li.sel{border-color:var(--brand);background:#ECF1EB}
+
+.detail{display:flex;flex-direction:column;background:#FCFAF4;border:1.5px solid var(--line);border-top:4px solid var(--gold);border-radius:20px;padding:22px 20px;box-shadow:var(--shadow-sm)}
+.detail .detail-empty{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted);line-height:1.7;text-align:center;padding:30px 8px}
+.detail h4{font-family:'Noto Serif TC',serif;font-weight:700;font-size:21px;margin:12px 0 8px;line-height:1.4}
+.detail .pop-desc{font-size:14.5px;line-height:1.75}
+.detail .detail-body{flex:1}
+.detail .pop-pick{flex:none;width:100%;margin-top:18px;padding:11px 13px}
+
+@media(max-width:1023px){
+  .library{grid-template-columns:1fr}
+  .shelf{flex-direction:row;flex-wrap:wrap;gap:8px;padding:12px}
+  .shelf .shelf-label{width:100%;margin:0 4px 4px}
+  .shelf-item{flex:1 1 auto;justify-content:center;width:auto;min-height:40px;padding:8px 13px;border:1.5px solid var(--line);background:#fff;border-radius:999px;gap:7px}
+  .shelf-item:hover{background:#fff}
+  .shelf-item .ico{display:none}
+  .shelf-item h3{font-size:13.5px;font-weight:500}
+  .shelf-item h3 .no{display:inline;margin-right:4px}
+  .shelf-item.active{border-color:transparent}
+  .shelf-item .picked{position:static;transform:none;margin-left:3px;font-size:12px}
+  .detail{display:none}
+}
+
+/* ===== 第二步：工作台 ===== */
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start}
+@media(max-width:1023px){.bench{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:26px 24px;box-shadow:var(--shadow-sm)}
+@media(max-width:560px){.panel{padding:20px 16px}}
+.panel>h3{font-family:'Noto Serif TC',serif;font-weight:600;font-size:21px;margin-bottom:4px}
+.panel .panel-sub{font-size:13px;color:var(--muted);margin-bottom:22px}
+.q{margin-bottom:26px;padding-bottom:24px;border-bottom:1.5px dashed var(--line)}
+.q:last-child{border-bottom:none;margin-bottom:6px;padding-bottom:0}
+.q-label{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16.5px;margin-bottom:4px}
+.q-num{flex:none;width:27px;height:27px;border-radius:9px;background:var(--grad);color:#F1EDE1;font-size:14px;font-weight:700;display:grid;place-items:center}
+.q-hint{font-size:12.5px;color:var(--muted);margin:0 0 12px 37px}
+input[type=text],select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:13px;
+  font:inherit;font-size:16px;background:var(--paper);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3.5px rgba(38,80,63,.15);background:#fff}
+textarea{min-height:96px;resize:vertical;line-height:1.7}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236E695D' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+select:disabled{background:#EDEAE0;color:#A39D8F;cursor:not-allowed}
+.hidden{display:none!important}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+
+/* 分段按鈕（點選代替下拉） */
+.seg{display:flex;flex-wrap:wrap;gap:6px;background:#EDEAE0;border-radius:15px;padding:6px}
+.seg button{flex:1 1 auto;min-width:64px;min-height:44px;padding:9px 13px;border-radius:11px;font-size:15px;font-weight:500;color:var(--muted);
+  transition:.15s;white-space:nowrap}
+.seg button:hover{color:var(--brand-d)}
+.seg button.on{background:#fff;color:var(--brand-d);font-weight:700;box-shadow:0 3px 10px rgba(37,35,30,.12)}
+.seg-label{font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 6px}
+.seg-label:first-child{margin-top:0}
+
+/* 曲風 chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500;
+  cursor:pointer;transition:.13s;min-height:42px;display:inline-flex;align-items:center}
+.chip:hover{border-color:var(--brand);color:var(--brand-d);transform:translateY(-1px)}
+.chip.on{background:var(--grad);border-color:transparent;color:#F1EDE1;font-weight:700;box-shadow:0 4px 12px rgba(27,64,49,.22)}
+
+/* 子題狀態 */
+.sub-status{margin-top:9px;font-size:13.5px;border-radius:11px;padding:9px 13px;display:none}
+.sub-status.ok{display:block;background:#E9F0E9;color:#2E5B43;border:1.5px solid #C3D5C5}
+.sub-status.err{display:block;background:#F5ECE6;color:#8E4B34;border:1.5px solid #E3C8B9}
+.mini-btn{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:13px;font-weight:700;color:var(--brand-d);
+  background:#E9EEE6;border-radius:999px;padding:8px 15px;transition:.15s}
+.mini-btn:hover{background:#DDE6DA}
+
+/* 語音提示 */
+.voice-hint{margin-top:10px;font-size:12.5px;background:#F5F0E2;border:1.5px solid #E6D7B4;color:#7A5E2C;border-radius:11px;padding:9px 13px;display:none}
+.voice-hint.show{display:block}
+
+/* 進階區 */
+details.adv{border:1.5px dashed var(--line);border-radius:14px;padding:4px 16px;background:var(--paper)}
+details.adv summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--muted);padding:12px 0;list-style:none;display:flex;align-items:center;gap:8px}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::after{content:"▾";margin-left:auto;transition:.2s;color:var(--brand)}
+details.adv[open] summary::after{transform:rotate(180deg)}
+details.adv .adv-body{padding-bottom:16px}
+
+/* REC 錄音指令卡 */
+.rec-wrap{position:sticky;top:76px}
+@media(max-width:1023px){.rec-wrap{display:none}}
+.rec{position:relative;border-radius:22px;padding:24px 22px;color:#EDE9DD;overflow:hidden;
+  background:linear-gradient(160deg,#141B17,#1F2B24);
+  box-shadow:0 18px 44px rgba(20,27,23,.35)}
+.rec .rec-top{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.rec .dot{width:11px;height:11px;border-radius:50%;background:#DE5B4D;box-shadow:0 0 0 4px rgba(222,91,77,.22);animation:pulse 1.6s ease infinite}
+@keyframes pulse{50%{opacity:.35}}
+.rec .rec-label{font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.26em;color:#9BA79B}
+#prompt-preview{font-family:'IBM Plex Mono','Noto Sans TC',monospace;font-size:13.5px;white-space:pre-wrap;word-break:break-word;
+  line-height:1.85;min-height:190px;color:#F1EEE2;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);
+  border-radius:14px;padding:15px 16px}
+.checklist{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.checklist span{font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:#8E9A8F;transition:.2s}
+.checklist span.done{background:rgba(126,166,138,.28);color:#C4DCC6}
+.copy-btn{width:100%;margin-top:16px;background:#EFE9D8;color:#1F2B24;font-size:17px;font-weight:900;border-radius:15px;
+  padding:15px;transition:transform .13s,box-shadow .13s;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.copy-btn:hover{transform:translateY(-2px)}
+.copy-btn:active{transform:scale(.98)}
+.copy-btn.copied{background:var(--teal);color:#F1EDE1;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.rec .next-hint{margin-top:12px;font-size:12.5px;color:#9BA79B;text-align:center}
+
+/* ===== 第三步：出發 ===== */
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.flow .f-step{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--line);border-radius:999px;
+  padding:9px 17px;font-size:14px;font-weight:700;box-shadow:var(--shadow-sm)}
+.flow .f-step i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--grad);color:#F1EDE1;display:grid;place-items:center;font-size:13px;font-weight:700}
+.flow .arrow{color:var(--gold);font-weight:900;font-size:18px}
+@media(max-width:640px){.flow{flex-direction:column;align-items:stretch}.flow .arrow{transform:rotate(90deg);align-self:center}}
+.exits{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.exit{position:relative;display:block;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px 22px;
+  text-decoration:none;color:var(--ink);transition:.16s;overflow:hidden}
+.exit::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--brand)}
+.exit:hover{transform:translateY(-5px);border-color:var(--brand);box-shadow:var(--shadow)}
+.exit .tag{font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:500}
+.exit h3{font-family:'Noto Serif TC',serif;font-weight:600;font-size:22px;margin:8px 0 6px}
+.exit p{font-size:13.5px;color:var(--muted);line-height:1.6}
+.exit .go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-weight:900;font-size:14.5px;color:var(--brand-d)}
+.exit:hover .go{gap:10px}
+.exit .go{transition:gap .15s}
+.exit .emo{position:absolute;top:16px;right:18px;font-size:30px;opacity:.9}
+
+/* ===== 頁尾 ===== */
+footer{margin-top:80px;background:var(--night);color:#96A092;font-size:13.5px;padding:36px 20px 110px;text-align:center;line-height:2.1}
+@media(min-width:1024px){footer{padding-bottom:40px}}
+footer a{color:#D8D3C2}
+footer .ver{display:inline-block;margin-top:8px;font-size:12px;background:rgba(255,255,255,.07);border-radius:999px;padding:3px 14px}
+
+/* ===== 手機底部快捷列 ===== */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;align-items:center;gap:11px;
+  background:rgba(250,248,242,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1.5px solid var(--line);border-radius:19px;padding:10px 12px;box-shadow:0 12px 34px rgba(20,27,23,.18)}
+@media(max-width:1023px){.dock{display:flex}}
+.dock .prog{flex:none;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.dock .prog b{font-size:16px;color:var(--brand-d)}
+.dock .prog small{font-size:10.5px;color:var(--muted);font-weight:700}
+.dock-btn{flex:1;background:var(--grad);color:#F1EDE1;font-size:16px;font-weight:900;border-radius:14px;padding:13px;
+  box-shadow:0 8px 20px rgba(27,64,49,.25)}
+.dock-btn:active{transform:scale(.97)}
+
+/* ===== 底部抽屜（手機預覽） ===== */
+.sheet-backdrop{position:fixed;inset:0;z-index:70;background:rgba(15,21,17,.55);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.9,.3,1);
+  max-height:86vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));
+  background:linear-gradient(160deg,#141B17,#1F2B24)}
+.sheet .grab{width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.22);margin:0 auto 12px}
+body.sheet-open .sheet-backdrop{opacity:1;pointer-events:auto}
+body.sheet-open .sheet{transform:translateY(0)}
+body.sheet-open{overflow:hidden}
+.sheet .rec{box-shadow:none;background:transparent;padding:6px 8px 4px}
+.sheet .close-row{display:flex;justify-content:flex-end}
+.sheet .close-btn{color:#9BA79B;font-size:14px;font-weight:700;background:rgba(255,255,255,.09);border-radius:999px;padding:8px 16px}
+
+/* ===== 子題說明浮窗 ===== */
+.pop-backdrop{position:fixed;inset:0;z-index:75;background:rgba(15,21,17,.5);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .22s}
+.pop{position:fixed;z-index:76;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);
+  width:min(420px,calc(100vw - 40px));background:#FCFAF4;border:1.5px solid var(--line);border-top:4px solid var(--gold);
+  border-radius:20px;padding:24px 24px 20px;box-shadow:0 24px 60px rgba(20,27,23,.35);
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}
+body.pop-open .pop-backdrop{opacity:1;pointer-events:auto}
+body.pop-open .pop{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.pop .pop-code{display:inline-block;font-family:'IBM Plex Mono';font-size:12px;font-weight:500;color:var(--brand-d);background:#EDEAE0;border-radius:7px;padding:3px 8px}
+.pop h4{font-family:'Noto Serif TC',serif;font-weight:700;font-size:22px;margin:12px 0 8px;line-height:1.4}
+.pop .pop-desc{font-size:15px;color:var(--muted);line-height:1.75}
+.pop .pop-actions{display:flex;gap:10px;margin-top:20px}
+.pop-pick{flex:1;background:var(--grad);color:#F1EDE1;font-size:16px;font-weight:900;border-radius:13px;padding:13px;box-shadow:0 8px 20px rgba(27,64,49,.25);transition:transform .13s}
+.pop-pick:hover{transform:translateY(-2px)}
+.pop-cancel{flex:none;padding:13px 18px;border:1.5px solid var(--line);border-radius:13px;background:#fff;font-size:15px;font-weight:700;color:var(--muted);transition:.13s}
+.pop-cancel:hover{border-color:var(--brand);color:var(--brand-d)}
+@media(max-width:640px){
+  .pop{left:0;right:0;bottom:0;top:auto;transform:translateY(105%);width:auto;max-height:80vh;overflow-y:auto;
+    border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
+  body.pop-open .pop{transform:translateY(0)}
+}
+
+/* ===== 回到頂部浮動鈕 ===== */
+.totop{position:fixed;right:18px;bottom:24px;z-index:65;width:52px;height:52px;border-radius:50%;
+  background:var(--night);color:#EFE9D8;display:grid;place-items:center;
+  box-shadow:0 10px 26px rgba(20,27,23,.3);opacity:0;pointer-events:none;transform:translateY(14px);
+  transition:opacity .25s,transform .25s,background .15s}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{background:var(--brand)}
+.totop svg{width:22px;height:22px}
+@media(max-width:1023px){.totop{right:16px;bottom:calc(96px + env(safe-area-inset-bottom));width:48px;height:48px}}
+
+/* ===== 內嵌線條圖示 ===== */
+.ti{width:1.05em;height:1.05em;vertical-align:-.18em;margin-right:.3em}
+.topbar .logo .disc{color:#EFE9D8}
+.topbar .logo .disc .ti{margin-right:0}
+.how-card h3 .ti,.panel>h3 .ti{color:var(--brand-d)}
+.exit .emo{color:var(--brand-d)}
+.exit .emo .ti{margin-right:0;width:1em;height:1em}
+
+/* ===== Toast ===== */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:80;background:#1E2620;color:#F1EDE1;
+  font-size:14.5px;font-weight:700;padding:13px 22px;border-radius:999px;box-shadow:0 14px 34px rgba(20,27,23,.35);
+  opacity:0;pointer-events:none;transition:.28s;max-width:88vw;text-align:center}
+@media(min-width:1024px){.toast{bottom:36px}}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<!-- ===== 頂部導覽 ===== -->
+<header class="topbar">
+  <a class="logo" href="#top"><span class="disc"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>從聆聽者到創作者</a>
+  <nav>
+    <a href="#step1">❶ 找靈感</a>
+    <a href="#step2">❷ 組提示詞</a>
+    <a href="#step3">❸ 變成歌</a>
+  </nav>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="notes" aria-hidden="true">
+    <span style="top:12%;left:7%">♪</span>
+    <span style="top:22%;right:9%;font-size:34px;animation-delay:1.2s">♫</span>
+    <span style="top:58%;left:4%;font-size:20px;animation-delay:2s">♩</span>
+    <span style="top:64%;right:5%;font-size:24px;animation-delay:.6s">♬</span>
+    <span style="top:38%;left:14%;font-size:18px;animation-delay:1.6s">♪</span>
+    <span style="top:44%;right:16%;font-size:20px;animation-delay:2.4s">♫</span>
+  </div>
+  <p class="eyebrow">FROM LISTENERS TO CREATORS</p>
+  <h1><span class="disp">從聆聽者到創作者</span><span class="sub-line">SUNO 音樂創作・三層認知鷹架平台</span></h1>
+  <p class="tag">解決「概念具象化困境」——<br>不用會樂理，不用打英文，把心裡的感受，<b>一步一步</b>變成一首歌。</p>
+  <a class="cta" href="#step1"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0"/><path d="M12 17v3.5"/><path d="M8.5 20.5h7"/></svg>開始創作</a>
+  <div class="eq" aria-hidden="true">
+    <i style="animation-delay:0s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i>
+    <i style="animation-delay:.45s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.75s"></i>
+    <i style="animation-delay:.9s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.3s"></i>
+    <i style="animation-delay:.15s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.75s"></i>
+    <i style="animation-delay:0s"></i>
+  </div>
+  <div class="stats">
+    <span><b>9</b>大主題</span><span><b>180</b>個子題</span>
+  </div>
+</section>
+
+<!-- ===== 三層鷹架導覽 ===== -->
+<section class="how rise">
+  <div class="how-grid">
+    <div class="how-card">
+      <span class="layer">第一層鷹架 SCAFFOLD 01</span>
+      <h3><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5"/><path d="M10.5 21.5h3"/><path d="M12 2.5a6.5 6.5 0 0 0-4 11.6c.8.7 1.3 1.6 1.5 2.6h5c.2-1 .7-1.9 1.5-2.6A6.5 6.5 0 0 0 12 2.5z"/></svg>找靈感</h3>
+      <p>9 大主題、180 個子題，都從青少年的真實生活長出來。</p>
+      <span class="q">不知道要寫什麼？</span>
+    </div>
+    <div class="how-card">
+      <span class="layer">第二層鷹架 SCAFFOLD 02</span>
+      <h3><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg>組提示詞</h3>
+      <p>用選的就好，系統即時幫你組成完整提示詞，一鍵複製。</p>
+      <span class="q">寫不出來？用選的！</span>
+    </div>
+    <div class="how-card">
+      <span class="layer">第三層鷹架 SCAFFOLD 03</span>
+      <h3><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>變成歌</h3>
+      <p>提示詞貼進作詞模型產生歌詞，再帶去 SUNO 一鍵生成。</p>
+      <span class="q">唱不出來？交給 AI！</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 第一步：主題圖書館 ===== -->
+<section class="step rise" id="step1">
+  <div class="step-head">
+    <span class="step-badge">1</span>
+    <h2><span class="en">STEP 1 · PICK A THEME</span>主題圖書館｜先挑一個有感覺的主題</h2>
+  </div>
+  <p class="step-lede">不知道要寫什麼？<b>從左邊書架點一本書</b>翻開目錄，再<b>點一個子題</b>看說明——喜歡，就帶它去下一步的工作台。</p>
+  <div class="library">
+    <div class="shelf" id="shelf" role="listbox" aria-label="九大主題"></div>
+    <div class="catalog" id="catalog">
+      <div class="cat-head" id="cat-head"></div>
+      <ul class="cat-list" id="cat-list"></ul>
+    </div>
+    <aside class="detail" id="detail">
+      <div class="detail-empty" id="detail-empty">從左邊目錄點一個子題，<br>這裡會顯示它的完整說明。</div>
+      <div class="detail-body hidden" id="detail-body">
+        <span class="pop-code mono" id="detail-code"></span>
+        <h4 id="detail-title"></h4>
+        <p class="pop-desc" id="detail-desc"></p>
+        <button type="button" class="pop-pick" id="detail-pick">就寫這個 →</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== 第二步：提示詞工作台 ===== -->
+<section class="step rise" id="step2">
+  <div class="step-head">
+    <span class="step-badge">2</span>
+    <h2><span class="en">STEP 2 · BUILD YOUR PROMPT</span>提示詞工作台｜用選的，就能寫</h2>
+  </div>
+  <p class="step-lede">照著 6 個小問題填下去，右邊的<b>錄音指令卡</b>會即時組出完整提示詞。填完按下複製，就可以前往第三步！</p>
+  <div class="bench">
+
+    <form class="panel" id="prompt-form" onsubmit="return false">
+      <h3><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>作詞設定</h3>
+      <p class="panel-sub">全部用點的、用選的，不用打英文。</p>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">1</span>歌詞要用什麼語言？</div>
+        <p class="q-hint">中文以外的語言，AI 也會幫你寫出道地的歌詞。</p>
+        <div class="seg" id="lang-seg" role="group" aria-label="歌詞語言">
+          <button type="button" data-v="中" class="on">中文</button>
+          <button type="button" data-v="英">English</button>
+          <button type="button" data-v="日">日本語</button>
+          <button type="button" data-v="韓">한국어</button>
+          <button type="button" data-v="其他">其他</button>
+        </div>
+        <input type="text" id="language-other" class="hidden" style="margin-top:10px" placeholder="請輸入語言，例如：越南文、西班牙文">
+      </div>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">2</span>你的子題是什麼？</div>
+        <p class="q-hint">從第一步點選會自動帶入；也可以直接輸入編號（例如 1-5）。</p>
+        <input type="text" id="subtheme-id" placeholder="例如 1-5" inputmode="numeric" autocomplete="off">
+        <div id="subtheme-display" class="sub-status" role="status"></div>
+        <button type="button" class="mini-btn" id="goto-themes"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>回主題圖書館挑一個</button>
+      </div>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">3</span>想寫進歌裡的是什麼？</div>
+        <p class="q-hint">寫得越具體，歌就越貼近你的心。人、事、畫面、心情都可以。</p>
+        <textarea id="content-desc" placeholder="例如：描寫段考前一晚，一邊緊張一邊聽歌讀書的心情……"></textarea>
+      </div>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">4</span>要押什麼韻？</div>
+        <p class="q-hint">押韻＝每句的結尾聲音相同，唱起來更順口。不確定就選「由你設計」。</p>
+        <div class="row2">
+          <div>
+            <label class="seg-label" for="rhyme-select-1">主要韻腳</label>
+            <select id="rhyme-select-1"></select>
+          </div>
+          <div>
+            <label class="seg-label" for="rhyme-select-2">第二韻腳（可選）</label>
+            <select id="rhyme-select-2"><option value="">--</option></select>
+          </div>
+        </div>
+        <input type="text" id="rhyme-input-1" class="hidden" style="margin-top:10px" placeholder="請輸入韻腳">
+        <input type="text" id="rhyme-input-2" class="hidden" style="margin-top:10px" placeholder="請輸入韻腳">
+        <div class="q-hint" id="rhyme-help" style="margin:8px 0 0"></div>
+      </div>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">5</span>誰來唱這首歌？</div>
+        <p class="q-hint">對唱或團體時，提示詞會自動教你標註不同歌手。</p>
+        <div class="seg-label">歌手性別</div>
+        <div class="seg" id="gender-seg" role="group" aria-label="歌手性別">
+          <button type="button" data-v="男" class="on">男</button>
+          <button type="button" data-v="女">女</button>
+          <button type="button" data-v="男女">男女</button>
+          <button type="button" data-v="男男">男男</button>
+          <button type="button" data-v="女女">女女</button>
+          <button type="button" data-v="兒童">兒童</button>
+        </div>
+        <div class="seg-label">演唱形式</div>
+        <div class="seg" id="singtype-seg" role="group" aria-label="演唱形式">
+          <button type="button" data-v="獨唱" class="on">獨唱</button>
+          <button type="button" data-v="對唱">對唱</button>
+          <button type="button" data-v="團體">團體</button>
+        </div>
+        <div class="voice-hint" id="voice-hint"></div>
+      </div>
+
+      <div class="q">
+        <div class="q-label"><span class="q-num">6</span>想要什麼曲風？</div>
+        <p class="q-hint">可以點好幾個標籤混搭，也可以自己輸入。</p>
+        <div class="chips" id="style-chips"></div>
+        <input type="text" id="music-style" style="margin-top:11px" placeholder="">
+      </div>
+
+      <div class="q">
+        <details class="adv" id="adv-box">
+          <summary><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>進階：想模仿某首歌的結構嗎？（可略過）</summary>
+          <div class="adv-body">
+            <div class="seg" id="ref-seg" role="group" aria-label="是否模仿參考歌詞" style="margin-bottom:10px">
+              <button type="button" data-v="否" class="on">不用</button>
+              <button type="button" data-v="是">要，我貼上參考歌詞</button>
+            </div>
+            <textarea id="reference-lyrics" class="hidden" placeholder="貼上想模仿其結構的歌詞……"></textarea>
+          </div>
+        </details>
+      </div>
+
+      <button type="button" class="mini-btn" id="reset-btn" style="background:#EFECE2;color:var(--muted)">↺ 全部重填</button>
+    </form>
+
+    <!-- 錄音指令卡（電腦版側欄） -->
+    <div class="rec-wrap">
+      <div class="rec" id="rec-card">
+        <div class="rec-top"><span class="dot"></span><span class="rec-label">RECORDING CUE — 你的提示詞</span></div>
+        <div id="prompt-preview"></div>
+        <div class="checklist" id="checklist">
+          <span data-c="sub">✓ 子題</span>
+          <span data-c="content">✓ 內容</span>
+          <span data-c="style">✓ 曲風</span>
+        </div>
+        <button type="button" class="copy-btn" id="copy-btn"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>複製提示詞</button>
+        <p class="next-hint">複製後，往下滑到第三步貼上 ↓</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 第三步：歌詞轉化 ===== -->
+<section class="step rise" id="step3">
+  <div class="step-head">
+    <span class="step-badge">3</span>
+    <h2><span class="en">STEP 3 · MAKE IT A SONG</span>歌詞轉化｜貼上，然後見證誕生</h2>
+  </div>
+  <p class="step-lede">唱不出來？交給模型。把剛剛複製的提示詞貼進作詞模型，它會產出完整歌詞（附中文翻譯與羅馬拼音），最後帶著歌詞去 SUNO 按下生成。</p>
+
+  <div class="flow" aria-hidden="true">
+    <span class="f-step"><i>1</i>複製提示詞</span><span class="arrow">➜</span>
+    <span class="f-step"><i>2</i>貼進作詞模型</span><span class="arrow">➜</span>
+    <span class="f-step"><i>3</i>帶歌詞去 SUNO 生成</span>
+  </div>
+
+  <div class="exits">
+    <a class="exit" href="https://chatgpt.com/g/g-EEx6GDtyA-sunozuo-ci-gong-ju" target="_blank" rel="noopener">
+      <span class="emo"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/></svg></span>
+      <span class="tag">GPT MODEL</span>
+      <h3>SUNO 作詞工具 GPT</h3>
+      <p>自建歌詞轉化模型（ChatGPT）——貼上提示詞，輸出多語歌詞＋中譯＋羅馬拼音。</p>
+      <span class="go">前往使用 ➜</span>
+    </a>
+    <a class="exit" id="gemini-link" href="#" target="_blank" rel="noopener">
+      <span class="emo"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h11l4 6-9.5 12L2.5 9z"/><path d="M2.5 9h19"/><path d="M12 21L8.5 9l3.5-6 3.5 6L12 21"/></svg></span>
+      <span class="tag">GEMINI GEM</span>
+      <h3>SUNO 作詞 Gem</h3>
+      <p>自建歌詞轉化模型（Gemini）——適用 SUNO V5.5 的最新版本。</p>
+      <span class="go">前往使用 ➜</span>
+    </a>
+    <a class="exit" href="https://suno.com" target="_blank" rel="noopener">
+      <span class="emo"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg></span>
+      <span class="tag">CREATE</span>
+      <h3>前往 SUNO</h3>
+      <p>帶著你的歌詞，按下生成——屬於你的歌，誕生。</p>
+      <span class="go">開始生成 ➜</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  三層認知鷹架系統・課程設計與平台開發：葉容辰 Yeh, Jung-Chen<br>
+  2025 年於臺南市某公立國中實施：18 個班級・496 位學生・六週・505 首原創歌曲<br>
+  <a href="https://sites.google.com/dcjh.tn.edu.tw/suno" target="_blank" rel="noopener">歷史版本 v1（2025 實施版・Google Sites）</a><br>
+  <span class="ver">v3.0 行動優化版｜手機・平板・電腦皆適用</span>
+</footer>
+
+<!-- ===== 手機底部快捷列 ===== -->
+<div class="dock" id="dock">
+  <div class="prog"><b id="dock-prog">0/3</b><small>完成度</small></div>
+  <button type="button" class="dock-btn" id="dock-open"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0"/><path d="M12 17v3.5"/><path d="M8.5 20.5h7"/></svg>看我的提示詞</button>
+</div>
+
+<!-- ===== 底部抽屜（手機預覽） ===== -->
+<div class="sheet-backdrop" id="sheet-backdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="提示詞預覽">
+  <div class="grab"></div>
+  <div class="rec">
+    <div class="rec-top"><span class="dot"></span><span class="rec-label">RECORDING CUE — 你的提示詞</span></div>
+    <div id="sheet-preview" class="mono" style="font-size:13.5px;white-space:pre-wrap;word-break:break-word;line-height:1.85;color:#F1EEE2;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:15px 16px"></div>
+    <div class="checklist" id="sheet-checklist">
+      <span data-c="sub">✓ 子題</span>
+      <span data-c="content">✓ 內容</span>
+      <span data-c="style">✓ 曲風</span>
+    </div>
+    <button type="button" class="copy-btn" id="sheet-copy-btn"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>複製提示詞</button>
+    <div class="close-row" style="margin-top:10px"><button type="button" class="close-btn" id="sheet-close">收合 ▾</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- ===== 子題說明浮窗 ===== -->
+<div class="pop-backdrop" id="pop-backdrop"></div>
+<div class="pop" id="sub-pop" role="dialog" aria-modal="true" aria-label="子題說明">
+  <span class="pop-code mono" id="pop-code"></span>
+  <h4 id="pop-title"></h4>
+  <p class="pop-desc" id="pop-desc"></p>
+  <div class="pop-actions">
+    <button type="button" class="pop-pick" id="pop-pick">就寫這個 →</button>
+    <button type="button" class="pop-cancel" id="pop-cancel">再看看</button>
+  </div>
+</div>
+
+<button type="button" class="totop" id="totop" aria-label="回到頁面頂端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+
+<script>
+/* ====== 連結設定（部署前請確認） ====== */
+const GEMINI_GEM_URL = "https://gemini.google.com/gem/1VNa-3g5Phu0Qqd37sq6owjeigr6EDJJO?usp=sharing";
+if (GEMINI_GEM_URL) { document.getElementById('gemini-link').href = GEMINI_GEM_URL; }
+else { document.getElementById('gemini-link').addEventListener('click', e => { e.preventDefault(); alert('Gemini Gem 連結尚未設定，請先於程式碼中填入 GEMINI_GEM_URL。'); }); }
+
+/* ====== 三層鷹架資料（v1 2025 實施版原始內容，未更動） ====== */
+const themeData = {
+            1: {
+                "title": "心動的秘密信號",
+                "description": "此主題旨在描寫青春期初次對人產生好感、暗戀時那種懵懂、害羞、酸甜又充滿秘密的心情與觀察。",
+                "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20.2S4.5 15.3 4.5 9.9A4.3 4.3 0 0 1 12 6.9a4.3 4.3 0 0 1 7.5 3c0 5.4-7.5 10.3-7.5 10.3z'/><path d='M7.5 12h2l1.2-2 2 4 1.3-2h2.5'/></svg>",
+                "sub_themes": {
+                    1: {"title": "看見你就會心跳加速", "desc": "描寫看到某人時，生理上不由自主的反應，如心跳加快、臉紅、手心出汗等，那種純粹的緊張感。"},
+                    2: {"title": "偷偷看你的側臉", "desc": "描寫在教室、走廊或其他場合，忍不住偷偷觀察某人的側臉、背影或專心做某件事的樣子。"},
+                    3: {"title": "不敢說出口的「喜歡」", "desc": "描寫內心明明有好感，卻因為害羞、不確定對方心意或其他原因，而把這份喜歡藏在心裡不敢表達。"},
+                    4: {"title": "為什麼在意你的每個小動作？", "desc": "描寫自己會特別注意某人的一舉一動、一顰一笑，對方微小的動作或情緒變化都可能影響自己心情的困惑。"},
+                    5: {"title": "收到你訊息時的開心", "desc": "描寫在社群軟體或通訊APP上收到特定對象傳來的訊息時，那種瞬間的驚喜、雀躍，以及反覆觀看訊息內容的心情。"},
+                    6: {"title": "擦肩而過的瞬間", "desc": "描寫在校園或路上與在意的人不期而遇、短暫擦肩而過的時刻，內心可能上演的各種小劇場或感受。"},
+                    7: {"title": "希望你能注意到我", "desc": "描寫內心渴望被某人看見、了解或注意到自己存在的想法，可能會不自覺做出一些想引起對方注意的小動作。"},
+                    8: {"title": "腦海裡都是你的笑容", "desc": "描寫某人的聲音、說話語氣或笑容讓人印象深刻，即使人不在眼前，腦海裡也時常迴盪或浮現。"},
+                    9: {"title": "分享同一副耳機的午後", "desc": "描寫與朋友（或有好感的對象）共用一副耳機聽音樂的時刻，那種身體距離靠近、分享共同旋律的親近感與微妙氛圍。"},
+                    10: {"title": "猜不透你的心", "desc": "描寫對於某人的想法、感受或對自己的態度感到好奇、不確定或難以理解，那種猜測的過程。"},
+                    11: {"title": "練習本上偷偷寫下你的名字", "desc": "描寫在無聊的課堂上或獨自一人時，在筆記本、練習本或課本角落反覆、偷偷地寫下某人名字的行為。"},
+                    12: {"title": "為了遇見你繞了遠路", "desc": "描寫放學或去某個地方時，故意選擇比較遠或特定的路線，只為了增加可能遇見某人的機會。"},
+                    13: {"title": "朋友起鬨時的害羞否認", "desc": "描寫當身邊的朋友開玩笑、起鬨說自己喜歡某人時，那種臉紅心跳、急忙否認但又可能被看穿的害羞反應。"},
+                    14: {"title": "想像和你說話的場景", "desc": "描寫在腦海中預演、排練或幻想與某人對話的各種情境與內容，但現實中可能一句話都說不出來。"},
+                    15: {"title": "你喜歡的歌我也偷偷聽", "desc": "描寫得知某人喜歡某首歌、某個歌手或某種類型的音樂後，自己也去找來聽，試圖更了解對方的喜好。"},
+                    16: {"title": "借東西時不小心碰到手", "desc": "描寫在傳遞物品、借文具等日常互動中，手指不經意地、短暫地觸碰到對方時，那種瞬間的觸電感或尷尬。"},
+                    17: {"title": "假裝不在意你的視線", "desc": "描寫感覺到某人可能在看自己時，故意裝作沒發現、不在意，眼神飄向別處，但內心其實很緊張。"},
+                    18: {"title": "因為你一句話開心一整天", "desc": "描寫某人無心的一句話（可能是稱讚、關心或批評、玩笑），卻能讓自己開心或失落一整天的心情起伏。"},
+                    19: {"title": "在人群中搜尋你的身影", "desc": "描寫在下課、集會、校外教學等人多的場合，眼神會不自覺地在人群中搜尋某個人的身影。"},
+                    20: {"title": "這份心情是我的小秘密", "desc": "描寫將這份喜歡或在意的心情視為自己內心深處的小秘密，不輕易告訴別人，獨自品味其中的酸甜滋味。"}
+                }
+            },
+            2: {
+                "title": "我的主場秀",
+                "description": "此主題鼓勵學生聚焦於自身的獨特性、內心世界、個人成長與獨立思考，勇敢地展現真實的自己。",
+                "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='9' y='2.5' width='6' height='11' rx='3'/><path d='M5.5 10.5a6.5 6.5 0 0 0 13 0'/><path d='M12 17v3.5'/><path d='M8.5 20.5h7'/></svg>",
+                "sub_themes": {
+                    1: {"title": "我的風格我做主", "desc": "描述自己在穿搭、喜好、言行上的獨特風格，以及不隨波逐流的態度。強調個性的展現。"},
+                    2: {"title": "跟自己對話的時間", "desc": "描寫獨處時的思考、反省，或是與內心對話，更了解自己的過程。強調自我探索與內省。"},
+                    3: {"title": "接納我的不完美", "desc": "描寫認識到自己的缺點或與眾不同之處，並學著接納、甚至欣賞它們。強調自我接納的重要性。"},
+                    4: {"title": "內心的聲音指引我", "desc": "描述在做決定或面對迷惘時，傾聽自己內心的聲音、直覺或價值觀。強調相信自己。"},
+                    5: {"title": "獨處也精彩", "desc": "描寫享受一個人做喜歡的事情（閱讀、聽音樂、散步等）的寧靜與自在。強調獨立也能快樂。"},
+                    6: {"title": "我眼中的世界", "desc": "描寫自己對生活、世界獨特的觀察角度、看法或詮釋。展現獨特的思考方式。"},
+                    7: {"title": "為自己加油的時刻", "desc": "回憶並描寫曾經克服困難、達成目標或做出正確選擇，讓自己感到自豪的經歷。強調自我肯定。"},
+                    8: {"title": "拒絕標籤，我是我", "desc": "描寫不希望被他人輕易定義或貼標籤，想要由自己來詮釋「我是誰」。強調定義自我的權利。"},
+                    9: {"title": "我的能量加油站", "desc": "描寫什麼事物（興趣、人、地方、活動）能讓自己恢復活力、感到快樂和充滿力量。強調認識自我支持系統。"},
+                    10: {"title": "畫出我的自畫像", "desc": "用比喻的方式描寫自己正在塑造、描繪獨一無二的人生和個性。強調人生的主動權與創造性。"},
+                    11: {"title": "我寶貝的珍藏品", "desc": "大方展示自己可能與眾不同的收藏（如橡皮擦、特殊石頭、動漫周邊），分享它們背後的樂趣或故事，擁抱自己的「怪」。"},
+                    12: {"title": "腦洞大開的奇思妙想", "desc": "描寫自己腦袋裡那些天馬行空、不切實際但充滿趣味的點子或幻想，展現自由的想像力。"},
+                    13: {"title": "享受一個人的旅行", "desc": "描寫獨自去看電影、逛街、搭車小旅行或進行其他休閒活動的經驗，享受那份不需遷就他人的自由與自在。"},
+                    14: {"title": "我為自己設定的挑戰", "desc": "描寫為了讓自己進步或嘗試新事物，而主動為自己設定的目標（如每天運動、看完一本書、學新技能）和努力過程。"},
+                    15: {"title": "不怕和別人不一樣", "desc": "強調認識到自己的獨特之處（想法、興趣、外表等），即使與主流不同，也不感到害怕或自卑，反而能欣賞這份不同。"},
+                    16: {"title": "我的紓壓小撇步", "desc": "分享自己排解壓力、轉換心情的獨特有效方法，可能是聽特定音樂、畫畫、運動、寫日記或做一件無厘頭的事。"},
+                    17: {"title": "寫給自己的鼓勵小紙條", "desc": "描寫在鏡子、書桌或筆記本上寫下鼓勵、肯定或提醒自己的話語，作為一種自我對話與加油打氣的方式。"},
+                    18: {"title": "探索未知的勇氣", "desc": "描寫自己鼓起勇氣去嘗試沒做過的事、去陌生的地方或學習新知識的態度，強調好奇心與勇氣。"},
+                    19: {"title": "我的價值不由他人定義", "desc": "強調真正的自信和價值感來自於內心對自己的認可，而不是依賴別人的稱讚、批評或眼光。"},
+                    20: {"title": "今天的我和昨天不一樣", "desc": "描寫感受到自己在知識、想法、能力或心態上的持續學習、改變與成長，即使微小也是進步。"}
+                }
+            },
+            3: {
+                "title": "我們的閃耀契約",
+                "description": "此主題圍繞著朋友間的真摯情誼、共同經歷的冒險、互相扶持的溫暖以及對未來一起創造更多美好回憶的約定。",
+                "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='9' cy='8' r='3.2'/><path d='M3.5 20a5.5 5.5 0 0 1 11 0'/><path d='M15.5 5.2a3.2 3.2 0 0 1 0 6.1'/><path d='M17 14.8a5.5 5.5 0 0 1 3.5 5.2'/></svg>",
+                "sub_themes": {
+                    1:  {"title": "一起看過的星空", "desc": "描寫和朋友一起在夜晚仰望星空，分享夢想或心事的寧靜而深刻的時刻。"},
+                    2:  {"title": "秘密基地的約定", "desc": "回憶小時候或學生時代和朋友共有的秘密基地（樹屋、空教室、公園角落），以及在那裡許下的約定或發生的趣事。"},
+                    3:  {"title": "吵過又和好的傻氣", "desc": "描寫和朋友因為小事爭吵，但很快又和好如初的那種又氣又好笑的過程，展現友誼的韌性。"},
+                    4:  {"title": "你懂我的奇奇怪怪", "desc": "描寫朋友之間那種不需要過多解釋就能互相理解對方奇怪想法或習慣的默契。"},
+                    5:  {"title": "一起挑戰的熱血沸騰", "desc": "描寫和朋友一起為了共同目標（比賽、考試、表演）努力奮鬥、互相打氣的熱血過程。"},
+                    6:  {"title": "交換日記裡的悄悄話", "desc": "如果有和朋友交換日記的經驗，可以描寫在日記裡分享的秘密、煩惱或對彼此的祝福。"},
+                    7:  {"title": "因為你，我不再孤單", "desc": "描寫在感到孤單、失落或不被理解時，朋友的出現如何帶來溫暖和陪伴。"},
+                    8:  {"title": "畢業後也要常聯絡喔！", "desc": "描寫即將畢業或分離時，和朋友約定未來要保持聯繫、友誼長存的心情。"},
+                    9:  {"title": "一起做的蠢事最難忘", "desc": "回憶和朋友一起做過的、當時覺得很傻或很糗，但現在想起來卻充滿笑聲的往事。"},
+                    10: {"title": "我們的專屬暱稱", "desc": "描寫和朋友之間才懂的特殊手勢、暗號、口頭禪或互相取的有趣暱稱。"},
+                    11: {"title": "生日時你給的驚喜", "desc": "回憶某次生日時，朋友精心準備的驚喜派對、禮物或祝福帶來的感動。"},
+                    12: {"title": "雨天共撐一把傘", "desc": "描寫下雨天和朋友共用一把雨傘，身體靠得很近，那種溫馨又有點狼狽的畫面。"},
+                    13: {"title": "為你加油的吶喊聲", "desc": "描寫在朋友參加比賽、表演或遇到困難時，在場邊或背後為他/她大聲加油打氣的情景。"},
+                    14: {"title": "一起追的夢想閃閃發光", "desc": "描寫和朋友擁有共同的夢想或目標，並一起為之努力、互相鼓勵的過程。"},
+                    15: {"title": "就算世界與你為敵，我挺你", "desc": "強調友誼的堅定，無論朋友遇到什麼困難或被誤解，都會無條件支持對方。"},
+                    16: {"title": "默契考驗：下一句你來接", "desc": "描寫和朋友之間培養出的絕佳默契，常常不用說完話對方就能理解，或能接上下一句話。"},
+                    17: {"title": "借我抄作業的恩情", "desc": "用幽默的方式回憶學生時代，朋友之間互相「罩」一下，例如借作業參考的趣事。"},
+                    18: {"title": "我們之間不用說謝謝", "desc": "描寫和摯友之間那種深厚的情誼，幫忙是理所當然，不需要客套的感謝。"},
+                    19: {"title": "老地方見的老習慣", "desc": "描寫和朋友有個不成文的約定地點，每次見面或有事討論都會習慣性地去那裡。"},
+                    20: {"title": "這份友誼，無可取代", "desc": "總結友誼的珍貴與獨一無二，表達對這份情感的珍惜與重視。"}
+                }
+            },
+            4: {
+                "title": "載滿回憶的行囊",
+                "description": "此主題旨在透過回憶校園點滴、感謝師友、抒發離情並展望未來，創作適合在畢業典禮演唱或分享的歌曲。",
+                "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M5 9.5A3.5 3.5 0 0 1 8.5 6h7A3.5 3.5 0 0 1 19 9.5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20z'/><path d='M9 6V4.5a3 3 0 0 1 6 0V6'/><path d='M8 21.5V16a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5.5'/><path d='M5 11h14'/></svg>",
+                "sub_themes": {
+                    1: {"title": "教室最後的鐘聲", "desc": "描寫最後一次在教室聽鐘響的心情，混合不捨與對未來的期待或茫然。回憶教室裡的趣事。"},
+                    2: {"title": "寫滿祝福的紀念冊", "desc": "描寫翻閱紀念冊上師長同學的留言與祝福，感受情誼的珍貴與感動。"},
+                    3: {"title": "走過無數次的長廊", "desc": "描寫看著熟悉的校園走廊、樓梯，回想在此追逐、聊天、趕課的畫面，感慨時光飛逝。"},
+                    4: {"title": "藏在心底的感謝", "desc": "向老師的教導、同學的陪伴表達感謝，可以是具體事件或整體情感抒發。"},
+                    5: {"title": "那年夏天的約定", "desc": "回憶某個時期和朋友們許下的關於未來、夢想或友誼的約定，感慨當時的熱情並期許未來。"},
+                    6: {"title": "校門口的道別與期許", "desc": "描寫在校門口與師友道別的場景（擁抱、淚水、笑容），以及對彼此未來的祝福。"},
+                    7: {"title": "收進行囊的青春碎片", "desc": "用比喻描寫將校園回憶（筆記本、照片、糗事）像寶物般打包珍藏，象徵銘記於心。"},
+                    8: {"title": "藍天下的畢業合影", "desc": "描寫拍畢業照的情景，穿著畢業服的青澀模樣、笑容與離愁，定格青春美好瞬間。"},
+                    9: {"title": "奔向各自的下一站", "desc": "描寫即將各奔前程，踏上不同道路，對未來的好奇與期待，帶著母校養分前行。"},
+                    10: {"title": "風起時，別忘記我", "desc": "抒發對友誼長存的期盼，希望即使分開，大家也能記得彼此和共同時光，寄託思念與祝福。"},
+                    11: {"title": "最後一次穿上的制服", "desc": "描寫對陪伴多年的制服的情感，穿上它的熟悉感，以及脫下它所象徵的身份轉變與成長。"},
+                    12: {"title": "抽屜裡泛黃的筆記", "desc": "描寫畢業前整理個人物品時，翻找出充滿筆跡、訂正痕跡的舊考卷或筆記本，回憶學習的努力與掙扎。"},
+                    13: {"title": "一起熬夜K書的夜晚", "desc": "回憶大考前和同學一起在圖書館、教室或家裡互相打氣、奮鬥苦讀的革命情感與疲憊又充實的夜晚。"},
+                    14: {"title": "運動會上的吶喊與汗水", "desc": "回憶運動會時，場上選手的拼搏、場邊同學的加油吶喊、贏得獎牌的喜悅或輸掉比賽的失落，以及團隊的凝聚力。"},
+                    15: {"title": "園遊會的叫賣聲與美食", "desc": "回憶校慶園遊會上，各班級攤位的熱鬧叫賣聲、琳瑯滿目的遊戲與食物、和朋友一起吃吃喝喝逛攤位的歡樂時光。"},
+                    16: {"title": "暗戀未說出口的秘密", "desc": "輕輕地、含蓄地回顧學生時代曾經有過的、放在心底沒有說出口的懵懂好感或暗戀心情。（注意避免過度描寫或指名道姓）。"},
+                    17: {"title": "某個老師的口頭禪", "desc": "回憶某位印象深刻的老師經常說的話、特殊的教學方式、有趣的習慣動作或綽號，重現老師的鮮明形象。"},
+                    18: {"title": "下課十分鐘的瘋狂追逐", "desc": "回憶課間休息時，和同學在走廊、操場上互相追逐、打鬧、玩遊戲的無憂無慮、充滿活力的畫面。"},
+                    19: {"title": "一起走路回家的路", "desc": "回憶每天放學和住在附近的同學一起搭公車、捷運或走路回家的路程，途中聊天的內容、看到的風景。"},
+                    20: {"title": "我們約定好的未來", "desc": "再次強調畢業不是結束，而是新的開始，重申朋友們之間對於未來要保持聯絡、互相支持、再次相聚的約定與期盼。"}
+                }
+            },
+            5: {
+                "title": "時間的魔法盒",
+                "description": "此主題引導學生思考無形的時間概念，探索記憶、成長、等待與時間流逝的感受。",
+                "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M6 2.5h12'/><path d='M6 21.5h12'/><path d='M7.5 2.5v4.1c0 .5.2 1 .6 1.4L12 12l3.9-3.9c.4-.4.6-.9.6-1.4V2.5'/><path d='M7.5 21.5v-4.1c0-.5.2-1 .6-1.4L12 12l3.9 3.9c.4.4.6.9.6 1.4v4.1'/></svg>",
+                "sub_themes": {
+                    1: {"title": "如果時間可以倒流", "desc": "想像能回到過去的某個時刻，思考回去後想做什麼？想改變什麼？或只是想再次體驗那份感受？"},
+                    2: {"title": "偷走日子的小偷", "desc": "用擬人化的方式，感慨時間過得飛快，彷彿被小偷偷走一般，描寫歲月不居的感受。"},
+                    3: {"title": "凍結美好的瞬間", "desc": "描寫生命中某個特別快樂、溫馨或值得紀念的片刻，表達想將其永遠保存的心情。"},
+                    4: {"title": "給未來的時空膠囊", "desc": "想像埋下一個時空膠囊，裡面放了現在的物品或信件，寫下想對未來的自己或世界說的話。"},
+                    5: {"title": "記憶裡的味道", "desc": "描寫某個特定的味道或聲音如何像鑰匙一樣，瞬間打開塵封的記憶大門，喚起久遠的情感。"},
+                    6: {"title": "等待花開的日子", "desc": "用等待花開比喻等待某件事的過程，描寫那種既漫長又充滿期待、時而焦慮時而興奮的心情。"},
+                    7: {"title": "一天的不同顏色", "desc": "描寫一天從早到晚，光線、氛圍和心情的變化，並賦予不同時間段不同的色彩或感受。"},
+                    8: {"title": "季節更迭的悄悄話", "desc": "描寫感受到季節轉換的細微跡象（風、葉、聲音），以及這些變化帶來的心情或對時光流轉的感觸。"},
+                    9: {"title": "換了一雙鞋", "desc": "用換鞋比喻，思考「長大」的感覺，是更自由還是更多束縛？對變化的感受。"},
+                    10: {"title": "和時間賽跑", "desc": "描寫為了準時起床、趕車、完成作業或考試而和時間競爭的緊張、匆忙或衝刺的感覺。"},
+                    11: {"title": "如果能預知未來", "desc": "想像擁有預知未來一天、一週或更久遠事件的能力，會想知道什麼？生活會因此變得更好還是更糟？"},
+                    12: {"title": "被遺忘的角落時光", "desc": "描寫家中或校園裡那些不起眼、被忽略的角落（如樓梯間、倉庫、舊書堆），它們也靜靜地見證著時間的流逝。"},
+                    13: {"title": "一首歌穿越的時空", "desc": "描寫聽到某首特定歌曲（可能是小時候聽的、某個時期流行的）時，思緒瞬間被帶回那段時光的感受。"},
+                    14: {"title": "日曆撕下的速度", "desc": "看著日曆一頁頁被撕下，或手機日期一天天變換，具象化地描寫日子飛逝的速度與感受。"},
+                    15: {"title": "抓住暑假的尾巴", "desc": "描寫長假即將結束前幾天，那種既想把握最後時光玩樂，又得開始收心準備開學的複雜、矛盾心情。"},
+                    16: {"title": "和時間做朋友", "desc": "從與時間對抗轉變為接受並珍惜當下，學會從容面對時間的流逝，與時間和諧共處的態度。"},
+                    17: {"title": "沙漏裡流逝的不是沙", "desc": "透過沙漏、時鐘等計時工具，進行一點哲學思考，探討流逝的究竟是什麼？是機會、青春，還是生命本身？"},
+                    18: {"title": "刻在書桌上的秘密時光", "desc": "回憶學生時代，在教室書桌上偷偷刻下文字、圖案或與某人相關的記號，那些乘載著當時心情與秘密的痕跡。"},
+                    19: {"title": "時間釀成的回憶美酒", "desc": "用釀酒作比喻，描寫許多回憶（無論好壞）經過時間的沉澱後，反而變得更加醇厚、珍貴、值得細細品味。"},
+                    20: {"title": "給時間按下快轉鍵", "desc": "幻想如果能像播放影片一樣控制時間的速度，會在什麼時候想快轉（如無聊的課、等待）？什麼時候想慢放（如快樂時光）？"}
+                }
+            },
+            6: {
+                "title": "數位世界的漫遊者",
+                "description": "此主題聚焦於學生熟悉的網路與科技生活，探討其影響、現象與相關思考。",
+                "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.5'/><path d='M3.5 12h17'/><path d='M12 3.5c2.5 2.3 3.8 5.2 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.2-3.8-8.5s1.3-6.2 3.8-8.5z'/></svg>",
+                "sub_themes": {
+                    1: {"title": "我的虛擬人設", "desc": "描寫在網路遊戲或社群平台上的虛擬形象，它與真實自我的異同？滿足了什麼需求？"},
+                    2: {"title": "指尖滑過的資訊瀑布", "desc": "描寫快速瀏覽大量網路資訊的現象，感受資訊的豐富與快速，但也可能帶來焦慮或碎片化。"},
+                    3: {"title": "螢幕另一端的陌生人", "desc": "思考網路人際關係的真實性、距離感與可能性，描寫網路交友的經驗或感受。"},
+                    4: {"title": "表情符號的潛台詞", "desc": "描寫用表情符號溝通的趣味、便捷，但也可能產生誤解或難以傳達真實情感的侷限。"},
+                    5: {"title": "網路流行語", "desc": "觀察或描寫網路上快速變換的流行語、有趣的梗圖（迷因），思考它們為何受歡迎。"},
+                    6: {"title": "按讚、留言、分享之外", "desc": "思考社群媒體上互動數字的意義，探討除了追求數字外，更真實的連結或價值是什麼。"},
+                    7: {"title": "放下手機，抬頭看看", "desc": "描寫刻意放下手機，不看螢幕的一段時間，重新感受現實環境、與人互動或單純放空的體驗。"},
+                    8: {"title": "我的數位學習筆記", "desc": "描寫利用網路資源（線上課程、影片、APP）進行學習的經驗，科技如何改變學習方式。"},
+                    9: {"title": "AI是我的對手還是隊友？", "desc": "思考人工智慧（如 AI 繪圖、ChatGPT）在生活學習中的角色，感到驚奇、擔憂或思考如何共處。"},
+                    10: {"title": "想像未來的科技生活", "desc": "對未來科技發展（全息投影、自動駕駛、太空旅行）進行天馬行空的想像，描寫可能的生活樣貌。"},
+                    11: {"title": "演算法猜不透我的心", "desc": "對於被網站或APP的演算法推薦內容、定義喜好的現象，表達一種「你其實不懂我」的思考或小小反叛。"},
+                    12: {"title": "充電焦慮症", "desc": "描寫發現手機、平板等電子設備快沒電時，那種普遍存在的焦慮、不安、急著找充電器的感受。"},
+                    13: {"title": "迷失在短影音的漩渦", "desc": "描寫不知不覺連續看短影音（TikTok, Reels, Shorts）好幾個小時的經驗，以及事後的空虛感或對時間流逝的反思。"},
+                    14: {"title": "虛擬世界的歸屬感？", "desc": "探討在網路遊戲公會、粉絲社團、論壇或特定社群中，是否能找到真實的歸屬感與認同感。"},
+                    15: {"title": "鍵盤俠與網路霸凌", "desc": "觀察或思考網路匿名性可能導致的不負責任言論（鍵盤俠）甚至網路霸凌現象，表達對此的擔憂或反對。（注意引導正向思考，如提倡友善言論）。"},
+                    16: {"title": "截圖保留的回憶", "desc": "描寫「截圖」這個動作在數位生活中的多重意義，可能是保留好笑對話、重要資訊、遊戲成就，或是不好的言論證據。"},
+                    17: {"title": "數位斷捨離", "desc": "描寫整理手機APP、刪除不需要的檔案或照片、退出沉寂的群組、取消追蹤帳號等的過程與感受，如同整理房間一樣。"},
+                    18: {"title": "雲端儲存的情感", "desc": "思考將照片、影片、文件等個人資料儲存在雲端硬碟，這種看似安全方便的方式，情感上是否踏實？記憶是否會因此變質？"},
+                    19: {"title": "VR帶來的奇幻體驗", "desc": "描寫體驗虛擬實境(VR)或擴增實境(AR)遊戲、應用程式的感受，那種身歷其境、虛實互動的新奇感官衝擊。"},
+                    20: {"title": "網路是知識的海洋還是迷霧？", "desc": "思考網路既提供了豐富的資訊與知識，但也充滿了不實訊息、誘惑與干擾，如同海洋般浩瀚但也可能令人迷失方向。"}
+                }
+            },
+            7: {
+                "title": "節慶的色彩",
+                "description": "此主題旨在描寫各種節慶假日的特殊氛圍、習俗活動、代表性食物以及相關的情感與回憶。",
+                "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v4'/><path d='M12 17v4'/><path d='M3 12h4'/><path d='M17 12h4'/><path d='M5.6 5.6l2.8 2.8'/><path d='M15.6 15.6l2.8 2.8'/><path d='M18.4 5.6l-2.8 2.8'/><path d='M8.4 15.6l-2.8 2.8'/></svg>",
+                "sub_themes": {
+                    1: {"title": "除夕夜的團圓飯香", "desc": "描寫農曆除夕晚上，全家人圍爐吃年夜飯的熱鬧場景，以及滿桌豐盛菜餚的香氣與團圓的氣氛。"},
+                    2: {"title": "鞭炮聲中的新年祝福", "desc": "描寫過年期間此起彼落的鞭炮聲，以及家人、鄰居之間互相拜年、說吉祥話、道恭喜的熱鬧景象。"},
+                    3: {"title": "紅包裡的壓歲錢", "desc": "描寫收到長輩給的紅包（壓歲錢）時的興奮與感謝，以及關於紅包的習俗或小時候如何計劃使用壓歲錢。"},
+                    4: {"title": "情人節的巧克力與卡片", "desc": "描寫情人節前後，商店裡充滿巧克力、禮物，以及同學、朋友間互相贈送卡片或表達心意的氛圍（無論是參與或旁觀）。"},
+                    5: {"title": "白色情人節的回應", "desc": "銜接情人節，描寫白色情人節這天，收到回禮或對他人的心意做出回應的時刻與心情。"},
+                    6: {"title": "聖誕樹下的閃爍燈光", "desc": "描寫聖誕節期間，家裡或街上裝飾的聖誕樹，以及樹上掛滿的飾品和閃爍的彩色燈光營造的夢幻氛圍。"},
+                    7: {"title": "期待聖誕老人的神秘禮物", "desc": "描寫（特別是小時候）對聖誕老人存在的想像，以及在聖誕襪或床頭期待收到禮物的神秘感與興奮。"},
+                    8: {"title": "平安夜的交換禮物", "desc": "描寫和家人、朋友或同學在平安夜玩交換禮物遊戲的過程，拆開禮物時的驚喜（或驚嚇）與歡樂。"},
+                    9: {"title": "跨年倒數的興奮吶喊", "desc": "描寫參加跨年晚會或和親友一起看電視轉播，在接近午夜十二點時，跟著人群一起大聲倒數的興奮與激動。"},
+                    10: {"title": "煙火點亮新年夜空", "desc": "描寫跨年或元旦施放的燦爛煙火，點亮夜空的美麗景象，以及觀看煙火時許下的新年新希望。"},
+                    11: {"title": "中秋節的月餅與烤肉香", "desc": "描寫中秋節時，家家戶戶吃月餅、柚子，以及在陽台、院子或河濱公園烤肉的香味和團聚賞月的習俗。"},
+                    12: {"title": "端午節的粽葉飄香", "desc": "描寫端午節前後，家裡包粽子或市場上販賣粽子時瀰漫的粽葉香氣，以及關於龍舟、香包的記憶。"},
+                    13: {"title": "萬聖節的搞怪裝扮", "desc": "描寫萬聖節時，變裝成各種鬼怪、英雄或有趣角色的經驗，或是看到別人奇特裝扮的樂趣。"},
+                    14: {"title": "不給糖就搗蛋的遊戲", "desc": "描寫（可能主要是想像或看電影得知）萬聖節小朋友挨家挨戶喊「不給糖就搗蛋」要糖果的遊戲情景。"},
+                    15: {"title": "感恩節的溫馨聚餐", "desc": "描寫感恩節（雖然在台灣較少過）所代表的意義，或是藉此機會向身邊的人表達感謝，以及家人溫馨聚餐的想像。"},
+                    16: {"title": "生日蛋糕上的蠟燭與願望", "desc": "描寫自己或家人生日時，點燃蛋糕上的蠟燭、唱生日快樂歌、閉眼許願、吹熄蠟燭的儀式感與祝福。"},
+                    17: {"title": "星空節的許願燈", "desc": "描寫一個虛構的星空節，夜晚大家聚集在戶外，點燃許願燈並讓它升空，許下對未來的希望，感受星光與夢想的浪漫氛圍。"},
+                    18: {"title": "連續假期的出遊計畫", "desc": "描寫期待已久的連續假期，家人或朋友一起規劃出遊行程的討論過程，或是實際出遊時的經歷。"},
+                    19: {"title": "節慶市集的熱鬧氛圍", "desc": "描寫配合特定節慶（如聖誕市集、年貨大街）舉辦的市集活動，現場的裝飾、音樂、人潮與販賣的特色商品。"},
+                    20: {"title": "節日過後的失落感", "desc": "描寫熱鬧的節日結束後，內心可能感受到的短暫失落感或空虛感，但也開始期待下一個節日的到來。"}
+                }
+            },
+            8: {
+                "title": "派對狂熱夜",
+                "description": "此主題旨在描寫參與各種派對、慶典活動的熱鬧氛圍、音樂節奏、歡樂互動與難忘時刻。",
+                "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M20 13.8A8.2 8.2 0 0 1 10.2 4 8.2 8.2 0 1 0 20 13.8z'/><path d='M18 3l.6 1.7 1.7.6-1.7.6L18 7.6l-.6-1.7-1.7-.6 1.7-.6z'/></svg>",
+                "sub_themes": {
+                    1: {"title": "舞池中央的雷射光束", "desc": "描寫派對或舞會現場，雷瑟燈光掃射、旋轉，在煙霧中劃破黑暗，營造出炫目迷幻的氣氛。"},
+                    2: {"title": "重低音震動的心跳", "desc": "感受強勁的舞曲節奏，尤其是重低音（Bass）穿透身體，彷彿連心跳都跟著一起共振的感覺。"},
+                    3: {"title": "DJ播放的下一首歌", "desc": "在派對中期待著 DJ 會播放哪一首自己喜歡的嗨歌，或是聽到前奏響起時的興奮與驚喜。"},
+                    4: {"title": "跟著節奏一起搖擺", "desc": "描寫在音樂中，身體不由自主地跟著節拍點頭、晃動或跳舞，與周圍的人一起沉浸在節奏裡。"},
+                    5: {"title": "夏日海灘的營火晚會", "desc": "描寫傍晚或夜晚在沙灘上升起營火，大家圍坐在一起唱歌、聊天、聽海浪聲的溫馨或熱鬧場景。"},
+                    6: {"title": "沙灘排球與冰涼飲料", "desc": "描寫白天在海邊，和朋友打沙灘排球的活力，或是喝著冰涼飲料消暑、享受陽光的愜意時刻。"},
+                    7: {"title": "夜晚城市的天台派對", "desc": "描寫在都市建築的頂樓天台舉辦的派對，可以俯瞰城市夜景，吹著晚風，氣氛比較自由放鬆。"},
+                    8: {"title": "閃爍霓虹與都市夜景", "desc": "聚焦於夜晚派對周遭環境的視覺元素，例如閃爍的霓虹燈招牌、遠處大樓的點點燈火構成的都市夜景。"},
+                    9: {"title": "生日派對的驚喜尖叫", "desc": "描寫壽星在生日派對上，看到意想不到的驚喜（如朋友突然出現、特別的禮物或蛋糕）時，忍不住發出的尖叫與感動。"},
+                    10: {"title": "彩帶、氣球與慶祝蛋糕", "desc": "描寫派對現場常見的裝飾元素，如五彩繽紛的氣球、彩帶、拉炮，以及作為焦點的生日或慶祝蛋糕。"},
+                    11: {"title": "復古迪斯可派對", "desc": "描寫一個以70年代迪斯可為主題的派對，大家穿上復古服裝，在閃爍的迪斯可球下隨著經典舞曲搖擺，享受懷舊與歡樂的夜晚。"},
+                    12: {"title": "戴上面具的神秘舞會", "desc": "描寫參加化裝舞會（Masquerade Ball），每個人都戴著面具，增添了神秘感和猜測彼此身份的樂趣。"},
+                    13: {"title": "露天音樂節的草地與星空", "desc": "描寫參加戶外音樂節，白天在草地上隨著音樂搖擺，晚上躺在草地上看星星、聽音樂的自由奔放感受。"},
+                    14: {"title": "和朋友一起大聲合唱", "desc": "在派對或 KTV 等場合，當播放到大家都會唱的歌曲時，和朋友們不顧一切地大聲合唱、釋放情緒的時刻。"},
+                    15: {"title": "跨年派對的倒數時刻", "desc": "描寫在跨年派對現場，所有人一起緊盯時鐘，大聲進行最後十秒倒數，迎接新年到來的激動與興奮。"},
+                    16: {"title": "散場後微涼的街頭", "desc": "描寫熱鬧的派對或活動結束後，走到戶外感受到夜晚微涼的空氣，周遭逐漸安靜下來，心情也慢慢沉澱。"},
+                    17: {"title": "派對結束後耳邊的嗡鳴", "desc": "因為長時間處在音樂聲音很大的環境，派對結束後耳朵裡還殘留著嗡嗡作響的感覺，一種狂歡後的印記。"},
+                    18: {"title": "回憶派對上的笑容", "desc": "在派對的喧鬧中，偶然捕捉到的某個特別的眼神交流或是一個印象深刻的笑容，成為事後回味的片段。"},
+                    19: {"title": "為了派對精心打扮", "desc": "描寫在參加重要的派對或舞會前，花時間挑選衣服、整理髮型、甚至化妝，那種期待又有點緊張的準備過程。"},
+                    20: {"title": "狂歡之後的寧靜早晨", "desc": "描寫派對結束、回到家睡了一覺之後的早晨，窗外陽光灑落，對比昨夜的喧囂，感受一片寧靜與些許疲憊。"}
+                }
+            },
+            9: {
+                "title": "洗腦神曲製造機",
+                "description": "此主題旨在探索創作極具記憶點、容易傳唱、甚至有點「魔性」的洗腦歌曲的各種方法與元素。",
+                "icon": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M17 2.5l3 3-3 3'/><path d='M4 11V9a3.5 3.5 0 0 1 3.5-3.5H20'/><path d='M7 21.5l-3-3 3-3'/><path d='M20 13v2a3.5 3.5 0 0 1-3.5 3.5H4'/></svg>",
+                "sub_themes": {
+                    1: {"title": "副歌無限循環", "desc": "創作一首歌，它的副歌（或某個樂句）會一直重複出現，讓人想忘都忘不了。"},
+                    2: {"title": "聽一次就卡住的旋律", "desc": "設計一段極度簡單、但非常有記憶點的旋律，讓人聽過一次就能跟著哼唱。"},
+                    3: {"title": "可愛但沒意義的歌詞", "desc": "像「馬卡巴卡」一樣，用一些聽起來很可愛、很有趣，但不一定有實際意義的自創詞彙或聲音來寫歌詞。"},
+                    4: {"title": "動物叫聲模仿秀", "desc": "在歌曲中大量運用模仿動物的叫聲（如：像 Capybara 歌）或其他有趣的狀聲詞（咚咚、咻咻、噹噹）。"},
+                    5: {"title": "網路爆紅神曲風", "desc": "模仿你在 TikTok 或其他平台上聽到的那種很紅、很洗腦的歌曲片段，分析它的特色並創作。"},
+                    6: {"title": "兒童節目主題曲Fu", "desc": "想像自己是為兒童節目寫歌，需要創作出旋律簡單、歌詞重複、充滿童趣的歌曲。"},
+                    7: {"title": "超級洗腦廣告歌", "desc": "假裝你在為某個商品（例如：一種飲料、一種零食、甚至是你自己）寫廣告歌，目標是讓人聽了就記得商品名稱。"},
+                    8: {"title": "簡單動作帶動唱", "desc": "設計一首歌曲，可以搭配非常簡單、重複の手部或身體動作，像「Baby Shark」那樣。"},
+                    9: {"title": "全班都會唱（或被逼瘋）", "desc": "創作一首歌，目標是讓這首歌因為太洗腦，傳唱到全班（甚至全年級）都知道，讓人又愛又恨。"},
+                    10: {"title": "一個詞唱到底", "desc": "挑戰極致的重複，用一個核心的詞（例如：水豚 Capybara）或一句簡單的話貫穿整首歌。"},
+                    11: {"title": "讓人又愛又恨的旋律", "desc": "創作一段旋律，它可能有點煩人、有點怪，但就是有種魔性，會一直卡在腦海裡。"},
+                    12: {"title": "洗腦節奏停不下來", "desc": "設計一段非常有特色、不斷重複的鼓點或節奏模式，讓這個節奏成為歌曲最洗腦的部分。"},
+                    13: {"title": "腦內自動播放模式", "desc": "描寫一首歌如何「住進」你的腦袋裡，無論你在做什麼，背景音都是那首歌在自動播放的感覺。"},
+                    14: {"title": "用奇怪音效來做歌", "desc": "實驗看看，不用傳統樂器，而是用生活中的各種奇怪聲音（例如：敲杯子、捏塑膠袋、開關門）來組成節奏和歌曲。"},
+                    15: {"title": "幫日常用品寫主題曲", "desc": "挑選一個你身邊的日常用品（例如：橡皮擦、鉛筆盒、手機），為它寫一首洗腦的主題曲。"},
+                    16: {"title": "把公式唱成歌", "desc": "試著把枯燥的課文段落、數學公式或英文單字，編成有洗腦旋律的歌曲，看看會不會比較好記。"},
+                    17: {"title": "啦啦隊應援口號歌", "desc": "模仿運動會或比賽時，啦啦隊喊的那種有節奏、不斷重複、用來鼓舞士氣的口號或短歌。"},
+                    18: {"title": "跟著唱就會很快樂", "desc": "創作一首歌，即使歌詞很簡單或沒意義，但旋律和節奏讓人一聽就想跟著唱，帶來單純的快樂。"},
+                    19: {"title": "在地梗洗腦放送", "desc": "運用只有小圈圈才懂的在地梗或流行語，創作一首能在特定群體內快速傳播的洗腦歌。"},
+                    20: {"title": "洗腦點石成金術", "desc": "嘗試將非音樂性或枯燥的聲音/文字素材，透過洗腦技巧改造成意想不到的魔性歌曲。"}
+                }
+            }
+        };
+const rhymeOptionsData = {
+            '中': {
+                help: "選擇您希望歌詞押的中文韻腳 (基於注音符號)。",
+                options: [
+                    { value: "由你設計", text: "由你設計" },
+                    { value: "ㄤ", text: "ㄤ (ang)" }, { value: "ㄧ", text: "ㄧ (i)" },
+                    { value: "ㄨ", text: "ㄨ (u)" }, { value: "ㄩ", text: "ㄩ (ü)" },
+                    { value: "ㄚ", text: "ㄚ (a)" }, { value: "ㄛ", text: "ㄛ (o)" },
+                    { value: "ㄜ", text: "ㄜ (e)" }, { value: "ㄝ", text: "ㄝ (ê)" },
+                    { value: "ㄞ", text: "ㄞ (ai)" }, { value: "ㄟ", text: "ㄟ (ei)" },
+                    { value: "ㄠ", text: "ㄠ (ao)" }, { value: "ㄡ", text: "ㄡ (ou)" },
+                    { value: "ㄢ", text: "ㄢ (an)" }, { value: "ㄣ", text: "ㄣ (en)" },
+                    { value: "ㄥ", text: "ㄥ (eng)" }, { value: "ㄦ", text: "ㄦ (er)" },
+                    { value: "其他(請於下方輸入)", text: "其他(請於下方輸入)", isCustom: true }
+                ]
+            },
+            '英': {
+                help: "選擇常見的英文尾韻 (End Rhyme) 音組範例。英文還有內韻 (Internal Rhyme)、壓頭韻 (Alliteration) 等技巧可在內容描述中說明。",
+                options: [
+                    { value: "由你設計", text: "由你設計 / Designer's Choice" },
+                    { value: "-ate / -eight", text: "-ate / -eight (例: late, weight)" },
+                    { value: "-ine / -ign", text: "-ine / -ign (例: line, sign)" },
+                    { value: "-ow / -ough", text: "-ow / -ough (例: know, though)" },
+                    { value: "-ight / -ite", text: "-ight / -ite (例: night, bite)" },
+                    { value: "-ay / -ei / -ey", text: "-ay / -ei / -ey (例: day, weigh, grey)" },
+                    { value: "-ear / -eer", text: "-ear / -eer (例: hear, steer)" },
+                    { value: "-oo / -ue / -ew", text: "-oo / -ue / -ew (例: moon, blue, flew)" },
+                    { value: "-ain / -ane", text: "-ain / -ane (例: rain, lane)" },
+                    { value: "其他(請於下方輸入)", text: "其他 / Other (Please specify)", isCustom: true }
+                ]
+            },
+            '日': {
+                help: "選擇常見的日文母音韻尾範例 (羅馬拼音)。日文流行歌較少嚴格押韻。",
+                options: [
+                    { value: "由你設計", text: "由你設計 (おまかせ)" },
+                    { value: "-a", text: "-a (例: さくら sakura, あなた anata)" },
+                    { value: "-i", text: "-i (例: かわいい kawaii, ひかり hikari)" },
+                    { value: "-u", text: "-u (例: ありがとう arigatou, つづく tsuzuku)" },
+                    { value: "-e", text: "-e (例: きれい kirei, せんせい sensei)" },
+                    { value: "-o", text: "-o (例: こころ kokoro, そら sora)" },
+                    { value: "-ai", text: "-ai (例: あいたい aitai, せかい sekai)" },
+                    { value: "-oi", text: "-oi (例: すごい sugoi, あおい aoi)" },
+                    { value: "其他(請於下方輸入)", text: "其他 (その他) (Please specify)", isCustom: true }
+                ]
+            },
+            '韓': {
+                help: "選擇常見的韓文母音韻尾範例 (羅馬拼音)。韓文流行歌較少嚴格押韻。",
+                options: [
+                    { value: "자유롭게", text: "由你設計 (자유롭게)" },
+                    { value: "-a", text: "-a (ㅏ) (例: 사랑 sarang, 사람 saram)" },
+                    { value: "-eo", text: "-eo (ㅓ) (例: 없어 eopseo, 먼저 meonjeo)" },
+                    { value: "-o", text: "-o (ㅗ) (例: 보고 bogo, 모두 modu)" },
+                    { value: "-u", text: "-u (ㅜ) (例: 누구 nugu, 우리 uri)" },
+                    { value: "-i", text: "-i (ㅣ) (例: 같이 gachi, 없이 eopsi)" },
+                    { value: "-ae", text: "-ae (ㅐ) (例: 그때 geuttae, 왜 wae)" },
+                    { value: "-e", text: "-e (ㅔ) (例: 네 ne, 세상을 sesangeul)" },
+                    { value: "기타(설명에 명시)", text: "其他 (기타) (Please specify)", isCustom: true }
+                ]
+            },
+            '其他': {
+                help: "請在內容描述中說明您希望的押韻方式。",
+                options: [
+                    { value: "由你設計", text: "由你設計 / Designer's Choice" },
+                    { value: "其他(請於下方輸入)", text: "其他(請於下方輸入)", isCustom: true }
+                ]
+            }
+        };
+const musicStyleKeywords = [
+            { value: "Pop", display: "Pop (流行)" },
+            { value: "Rock", display: "Rock (搖滾)" },
+            { value: "Ballad", display: "Ballad (抒情)" },
+            { value: "Classic", display: "Classic (古典樂)" },
+            { value: "Soul", display: "Soul (靈魂)" },
+            { value: "Hip-hop", display: "Hip-hop (嘻哈)" },
+            { value: "Rap", display: "Rap (饒舌)" },
+            { value: "EDM", display: "EDM (電子舞曲)" },
+            { value: "Electronic", display: "Electronic (電子音樂)" },
+            { value: "Folk", display: "Folk (民謠)" },
+            { value: "Country", display: "Country (鄉村)" },
+            { value: "Jazz", display: "Jazz (爵士)" },
+            { value: "Mandopop", display: "Mandopop (華語流行)" },
+            { value: "C-pop", display: "C-pop (中文流行)" },
+            { value: "Taiwanese pop", display: "Taiwanese pop (台灣流行)" },
+            { value: "J-pop", display: "J-pop (日語流行)" },
+            { value: "K-pop", display: "K-pop (韓語流行)" },
+            { value: "Anison", display: "Anison (動畫歌)" }
+        ];
+const languageSpecificPlaceholders = {
+            '中': "例如：Mandopop, Ballad, Taiwanese pop...",
+            '英': "例如：Pop, Rock, R&B...",
+            '日': "例如：J-pop, Anison, Rock...",
+            '韓': "例如：K-pop, Ballad, Hip-hop...",
+            '其他': "請描述想要的曲風"
+        };
+/* ====== 狀態 ====== */
+const themeKeys = Object.keys(themeData);
+let currentSub = { title: '', mainKey: null, subKey: null };
+let currentRhymeValue = '由你設計';
+const STORE_KEY = 'sunoScaffoldV3';
+
+const $ = id => document.getElementById(id);
+const langSeg=$('lang-seg'), languageOther=$('language-other'),
+  subthemeIdInput=$('subtheme-id'), subthemeDisplay=$('subtheme-display'),
+  contentDesc=$('content-desc'),
+  rhymeSelect1=$('rhyme-select-1'), rhymeSelect2=$('rhyme-select-2'),
+  rhymeInput1=$('rhyme-input-1'), rhymeInput2=$('rhyme-input-2'), rhymeHelp=$('rhyme-help'),
+  genderSeg=$('gender-seg'), singtypeSeg=$('singtype-seg'), voiceHint=$('voice-hint'),
+  musicStyle=$('music-style'), styleChips=$('style-chips'),
+  refSeg=$('ref-seg'), refLyrics=$('reference-lyrics'),
+  promptPreview=$('prompt-preview'), sheetPreview=$('sheet-preview'),
+  copyBtn=$('copy-btn'), sheetCopyBtn=$('sheet-copy-btn'),
+  toast=$('toast'), dockProg=$('dock-prog');
+
+const segValue = seg => seg.querySelector('button.on')?.dataset.v || '';
+function setSeg(seg, v){
+  seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+}
+function bindSeg(seg, cb){
+  seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    setSeg(seg, b.dataset.v); cb && cb(); save(); updatePreview();
+  }));
+}
+
+/* ====== 內嵌線條圖示 ====== */
+const SVG_OK='<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>';
+const SVG_WARN='<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13"/><path d="M12 16.5h.01"/></svg>';
+const SVG_CHECK='<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+const SVG_BULB='<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5"/><path d="M10.5 21.5h3"/><path d="M12 2.5a6.5 6.5 0 0 0-4 11.6c.8.7 1.3 1.6 1.5 2.6h5c.2-1 .7-1.9 1.5-2.6A6.5 6.5 0 0 0 12 2.5z"/></svg>';
+
+let toastTimer=null;
+function showToast(msg){
+  toast.innerHTML=msg; toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove('show'),2400);
+}
+
+/* ====== 第一步：書房（書架＋目錄＋說明） ====== */
+const shelfEl=$('shelf'), catHead=$('cat-head'), catList=$('cat-list'),
+  detailEmpty=$('detail-empty'), detailBody=$('detail-body'),
+  detailCode=$('detail-code'), detailTitle=$('detail-title'), detailDesc=$('detail-desc');
+let currentTheme='1';
+const isDesktop=()=>window.matchMedia('(min-width:1024px)').matches;
+
+function renderShelf(){
+  shelfEl.innerHTML='<span class="shelf-label">主題書架 SHELF</span>';
+  themeKeys.forEach(k=>{
+    const t=themeData[k];
+    const b=document.createElement('button');
+    b.type='button'; b.className='shelf-item'; b.dataset.key=k; b.setAttribute('role','option');
+    b.innerHTML=`<span class="picked">✓</span><span class="ico">${t.icon}</span><h3><span class="no">${String(k).padStart(2,'0')}</span>${t.title}</h3>`;
+    b.addEventListener('click',()=>selectTheme(k));
+    shelfEl.appendChild(b);
+  });
+  syncShelf();
+}
+function syncShelf(){
+  shelfEl.querySelectorAll('.shelf-item').forEach(c=>{
+    c.classList.toggle('active',c.dataset.key===String(currentTheme));
+    c.classList.toggle('has-choice',String(currentSub.mainKey)===c.dataset.key);
+  });
+}
+function selectTheme(k){
+  currentTheme=String(k); syncShelf(); renderCatalog();
+}
+function renderCatalog(){
+  const t=themeData[currentTheme];
+  catHead.innerHTML=`${t.icon}<h4>${currentTheme}. ${t.title}<small>藏書目錄｜點一個子題看說明</small></h4>`;
+  let html='';
+  Object.keys(t.sub_themes).forEach(sk=>{
+    const st=t.sub_themes[sk];
+    const sel=(String(currentSub.mainKey)===currentTheme&&String(currentSub.subKey)===sk)?' class="sel"':'';
+    html+=`<li${sel} data-main="${currentTheme}" data-sub="${sk}"><span class="code">${currentTheme}-${sk}</span><b>${st.title}</b></li>`;
+  });
+  catList.innerHTML=html;
+  catList.querySelectorAll('li').forEach(li=>li.addEventListener('click',()=>{
+    showSub(li.dataset.main,li.dataset.sub);
+  }));
+}
+function showSub(mk,sk){
+  const st=themeData[mk].sub_themes[sk];
+  popSel={main:mk,sub:sk};
+  if(isDesktop()){
+    detailEmpty.classList.add('hidden'); detailBody.classList.remove('hidden');
+    detailCode.textContent=`${mk}-${sk}`;
+    detailTitle.textContent=st.title;
+    detailDesc.textContent=st.desc;
+  }else{
+    popCode.textContent=`${mk}-${sk}`;
+    popTitle.textContent=st.title;
+    popDesc.textContent=st.desc;
+    document.body.classList.add('pop-open');
+  }
+}
+function pickCurrentSub(){
+  if(!popSel.main) return;
+  subthemeIdInput.value=`${popSel.main}-${popSel.sub}`;
+  handleSubthemeInput();
+  const st=themeData[popSel.main].sub_themes[popSel.sub];
+  closeSubPop();
+  showToast(SVG_OK+`已選「${st.title}」，接著填寫下一步！`);
+  save();
+  const t2=document.getElementById('step2');
+  if(t2.scrollIntoView) t2.scrollIntoView({behavior:'smooth'});
+}
+
+/* ====== 子題編號解析（沿用 v1：主-子 格式） ====== */
+function handleSubthemeInput(){
+  const v=subthemeIdInput.value.trim();
+  const parts=v.split('-');
+  currentSub={title:'',mainKey:null,subKey:null};
+  syncShelf();
+  if(parts.length===2){
+    const mk=parts[0].trim(), sk=parts[1].trim();
+    const st=themeData[mk]?.sub_themes?.[sk];
+    if(st){
+      currentSub={title:st.title,mainKey:mk,subKey:sk};
+      subthemeDisplay.className='sub-status ok';
+      subthemeDisplay.innerHTML=SVG_OK+`${mk}-${sk} ${st.title}——${st.desc}`;
+      currentTheme=String(mk); syncShelf(); renderCatalog();
+      updatePreview(); save(); return;
+    }
+  }
+  if(v){ subthemeDisplay.className='sub-status err'; subthemeDisplay.innerHTML=SVG_WARN+'請輸入有效的編號（例如 1-5），或回第一步點選'; }
+  else { subthemeDisplay.className='sub-status'; subthemeDisplay.textContent=''; }
+  updatePreview(); save();
+}
+subthemeIdInput.addEventListener('input',handleSubthemeInput);
+$('goto-themes').addEventListener('click',()=>{
+  document.getElementById('step1').scrollIntoView({behavior:'smooth'});
+});
+
+/* ====== 韻腳（沿用 v1 邏輯） ====== */
+function populateRhymes(){
+  const lv=segValue(langSeg);
+  const langKey=['中','英','日','韓'].includes(lv)?lv:'其他';
+  const data=rhymeOptionsData[langKey]||rhymeOptionsData['其他']||rhymeOptionsData['中'];
+  rhymeHelp.textContent=data.help||'';
+  [rhymeSelect1,rhymeSelect2].forEach((sel,idx)=>{
+    sel.innerHTML=idx===1?'<option value="">--</option>':'';
+    data.options.forEach(o=>{
+      const op=document.createElement('option');
+      op.value=o.value; op.textContent=o.text;
+      if(/由你設計|자유롭게/.test(o.value)) op.dataset.designerChoice='true';
+      if(/其他|기타|自訂/.test(o.text)) op.dataset.custom='true';
+      sel.appendChild(op);
+    });
+  });
+  rhymeSelect1.selectedIndex=0;
+  handleRhyme();
+}
+function handleRhyme(){
+  const o1=rhymeSelect1.options[rhymeSelect1.selectedIndex]; if(!o1)return;
+  const v1=o1.value, dc1=o1.dataset.designerChoice==='true', c1=o1.dataset.custom==='true';
+  rhymeInput1.classList.toggle('hidden',!c1); if(!c1)rhymeInput1.value='';
+  if(dc1){
+    rhymeSelect2.disabled=true; rhymeSelect2.value=''; rhymeInput2.classList.add('hidden'); rhymeInput2.value='';
+    currentRhymeValue=c1?(rhymeInput1.value.trim()||v1):v1;
+  }else{
+    rhymeSelect2.disabled=false;
+    Array.from(rhymeSelect2.options).forEach(op=>{op.disabled=(op.value===v1&&op.value!=='');});
+    if(rhymeSelect2.options[rhymeSelect2.selectedIndex]?.disabled)rhymeSelect2.value='';
+    const o2=rhymeSelect2.options[rhymeSelect2.selectedIndex];
+    const c2=o2?.dataset.custom==='true';
+    rhymeInput2.classList.toggle('hidden',!c2); if(!c2)rhymeInput2.value='';
+    const val1=c1?(rhymeInput1.value.trim()||'_____'):v1;
+    let val2=o2?(c2?(rhymeInput2.value.trim()||'_____'):o2.value):'';
+    currentRhymeValue=val2?`${val1}、${val2}`:val1;
+  }
+  updatePreview(); save();
+}
+[rhymeSelect1,rhymeSelect2].forEach(s=>s.addEventListener('change',handleRhyme));
+[rhymeInput1,rhymeInput2].forEach(i=>i.addEventListener('input',handleRhyme));
+
+/* ====== 曲風 chips ====== */
+function renderChips(){
+  styleChips.innerHTML='';
+  const vals=musicStyle.value?musicStyle.value.split(',').map(s=>s.trim()).filter(Boolean):[];
+  [...musicStyleKeywords].sort((a,b)=>a.value.localeCompare(b.value)).forEach(k=>{
+    const c=document.createElement('button');
+    c.type='button'; c.className='chip'+(vals.includes(k.value)?' on':''); c.textContent=k.display; c.dataset.value=k.value;
+    c.addEventListener('click',()=>{
+      let v=musicStyle.value?musicStyle.value.split(',').map(s=>s.trim()).filter(Boolean):[];
+      const i=v.indexOf(k.value);
+      if(i>-1)v.splice(i,1); else v.push(k.value);
+      musicStyle.value=v.join(', ');
+      renderChips(); updatePreview(); save();
+    });
+    styleChips.appendChild(c);
+  });
+}
+musicStyle.addEventListener('input',()=>{ renderChips(); updatePreview(); save(); });
+
+/* ====== 歌手語音提示 ====== */
+function updateVoiceHint(){
+  const g=segValue(genderSeg), t=segValue(singtypeSeg);
+  let msg='';
+  if(t==='對唱'){
+    if(g==='男女')msg='提示詞會自動註明：男聲用 [Male vocal]、女聲用 [Female vocal]。';
+    else if(g==='男男')msg='提示詞會自動註明：男聲A用 [Male A]、男聲B用 [Male B]。';
+    else if(g==='女女')msg='提示詞會自動註明：女聲A用 [Female A]、女聲B用 [Female B]。';
+  }else if(t==='團體'){
+    msg='提示詞會自動註明：不同成員用 [Member A]、[Member B] 表示。';
+  }
+  voiceHint.innerHTML=SVG_BULB+msg;
+  voiceHint.classList.toggle('show',!!msg);
+}
+
+/* ====== 提示詞組裝（v1 模板原樣保留） ====== */
+function languageText(){
+  const lv=segValue(langSeg);
+  if(lv==='其他') return languageOther.value.trim()||'_____';
+  return {'中':'中文','英':'英文','日':'日文','韓':'韓文'}[lv]||'中文';
+}
+function buildPrompt(){
+  let fullDesc=contentDesc.value.trim()||'(請填寫歌詞描述)';
+  if(segValue(refSeg)==='是'&&refLyrics.value.trim()){
+    fullDesc+=`\n請模仿以下參考歌詞結構撰寫：\n${refLyrics.value.trim()}`;
+  }
+  const theme=currentSub.title||'(請輸入有效的主題編號)';
+  const g=segValue(genderSeg), t=segValue(singtypeSeg);
+  const singerInfo=`${g} ${t}`;
+  const style=musicStyle.value.trim()||'(請填寫曲風)';
+  let voice='關於聲音的提示詞請以[]和英文標示。';
+  if(t==='對唱'){
+    if(g==='男女')voice+='\n標註男聲時用[Male vocal]，女聲則用[Female vocal]。';
+    else if(g==='男男')voice+='\n標註男聲A時用[Male A]，男聲B時用[Male B]。';
+    else if(g==='女女')voice+='\n標註女聲A時用[Female A]，女聲B時用[Female B]。';
+  }else if(t==='團體'){
+    voice+='\n不同成員則用[Member A]、[Member B]來表示。';
+  }
+  return `
+幫我寫一首 ${languageText()} 歌詞，曲名由你設計，歌詞的文法與用語務必符合母語人士的使用習慣。
+
+主題：${theme}
+內容是：${fullDesc}
+需要押韻，韻腳是：${currentRhymeValue}
+歌手是 ${singerInfo}
+${voice}
+我想要的曲風是：${style}
+`.trim();
+}
+function updatePreview(){
+  const text=buildPrompt();
+  promptPreview.textContent=text;
+  sheetPreview.textContent=text;
+  updateVoiceHint();
+  const done={
+    sub:!!currentSub.title,
+    content:!!contentDesc.value.trim(),
+    style:!!musicStyle.value.trim()
+  };
+  let n=0;
+  ['checklist','sheet-checklist'].forEach(id=>{
+    $(id).querySelectorAll('span').forEach(s=>{
+      s.classList.toggle('done',!!done[s.dataset.c]);
+    });
+  });
+  Object.values(done).forEach(v=>{if(v)n++;});
+  dockProg.textContent=`${n}/3`;
+}
+
+/* ====== 複製 ====== */
+function doCopy(btn){
+  const t=buildPrompt();
+  const ok=()=>{
+    const o=btn.innerHTML;
+    btn.innerHTML=SVG_CHECK+'已複製！'; btn.classList.add('copied');
+    const allDone=!!(currentSub.title&&contentDesc.value.trim()&&musicStyle.value.trim());
+    showToast(allDone?SVG_OK+'已複製！帶你去第三步貼上 →':SVG_OK+'提示詞已複製！到第三步貼進作詞模型吧');
+    setTimeout(()=>{btn.innerHTML=o;btn.classList.remove('copied');},2200);
+    if(allDone){
+      setTimeout(()=>{
+        document.body.classList.remove('sheet-open');
+        const t3=document.getElementById('step3');
+        if(t3&&t3.scrollIntoView) t3.scrollIntoView({behavior:'smooth'});
+      },900);
+    }
+  };
+  const fail=()=>showToast(SVG_WARN+'複製失敗，請長按文字手動複製');
+  if(navigator.clipboard&&window.isSecureContext!==false){
+    navigator.clipboard.writeText(t).then(ok).catch(()=>fallback());
+  }else fallback();
+  function fallback(){
+    const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.left='-9999px';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');ok();}catch(e){fail();}
+    document.body.removeChild(ta);
+  }
+}
+copyBtn.addEventListener('click',()=>doCopy(copyBtn));
+sheetCopyBtn.addEventListener('click',()=>doCopy(sheetCopyBtn));
+
+/* ====== 分段按鈕事件 ====== */
+bindSeg(langSeg,()=>{
+  languageOther.classList.toggle('hidden',segValue(langSeg)!=='其他');
+  musicStyle.placeholder=languageSpecificPlaceholders[segValue(langSeg)]||languageSpecificPlaceholders['其他'];
+  populateRhymes();
+});
+bindSeg(genderSeg);
+bindSeg(singtypeSeg);
+bindSeg(refSeg,()=>{
+  refLyrics.classList.toggle('hidden',segValue(refSeg)!=='是');
+});
+languageOther.addEventListener('input',()=>{updatePreview();save();});
+contentDesc.addEventListener('input',()=>{updatePreview();save();});
+refLyrics.addEventListener('input',()=>{updatePreview();save();});
+
+/* ====== 底部抽屜 ====== */
+$('dock-open').addEventListener('click',()=>document.body.classList.add('sheet-open'));
+$('sheet-close').addEventListener('click',()=>document.body.classList.remove('sheet-open'));
+$('sheet-backdrop').addEventListener('click',()=>document.body.classList.remove('sheet-open'));
+
+/* ====== 子題說明浮窗 ====== */
+const popCode=$('pop-code'), popTitle=$('pop-title'), popDesc=$('pop-desc');
+let popSel={main:null,sub:null};
+function openSubPop(mk,sk){
+  const st=themeData[mk].sub_themes[sk];
+  popSel={main:mk,sub:sk};
+  popCode.textContent=`${mk}-${sk}`;
+  popTitle.textContent=st.title;
+  popDesc.textContent=st.desc;
+  document.body.classList.add('pop-open');
+}
+function closeSubPop(){ document.body.classList.remove('pop-open'); }
+$('pop-backdrop').addEventListener('click',closeSubPop);
+$('pop-cancel').addEventListener('click',closeSubPop);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSubPop(); });
+$('pop-pick').addEventListener('click',pickCurrentSub);
+$('detail-pick').addEventListener('click',pickCurrentSub);
+
+/* ====== 回到頂部 ====== */
+const totopBtn=$('totop');
+window.addEventListener('scroll',()=>{totopBtn.classList.toggle('show',window.scrollY>480);},{passive:true});
+totopBtn.addEventListener('click',()=>window.scrollTo({behavior:'smooth',top:0}));
+
+/* ====== 重填 ====== */
+$('reset-btn').addEventListener('click',()=>{
+  try{localStorage.removeItem(STORE_KEY);}catch(e){}
+  location.reload();
+});
+
+/* ====== 狀態記憶 ====== */
+let booting = true;
+function save(){
+  if(booting) return;
+  try{
+    localStorage.setItem(STORE_KEY,JSON.stringify({
+      lang:segValue(langSeg), langOther:languageOther.value,
+      subId:subthemeIdInput.value, content:contentDesc.value,
+      r1:rhymeSelect1.value, r2:rhymeSelect2.value,
+      r1c:rhymeInput1.value, r2c:rhymeInput2.value,
+      gender:segValue(genderSeg), singType:segValue(singtypeSeg),
+      style:musicStyle.value, ref:segValue(refSeg), refText:refLyrics.value
+    }));
+  }catch(e){}
+}
+function restore(){
+  let s=null;
+  try{ s=JSON.parse(localStorage.getItem(STORE_KEY)||'null'); }catch(e){}
+  if(!s) return;
+  if(s.lang){ setSeg(langSeg,s.lang); languageOther.classList.toggle('hidden',s.lang!=='其他'); }
+  if(s.langOther) languageOther.value=s.langOther;
+  if(s.gender) setSeg(genderSeg,s.gender);
+  if(s.singType) setSeg(singtypeSeg,s.singType);
+  if(s.subId){ subthemeIdInput.value=s.subId; }
+  if(s.content) contentDesc.value=s.content;
+  if(s.style) musicStyle.value=s.style;
+  musicStyle.placeholder=languageSpecificPlaceholders[segValue(langSeg)]||languageSpecificPlaceholders['中'];
+  populateRhymes();
+  if(s.r1){ rhymeSelect1.value=s.r1; }
+  if(s.r2){ rhymeSelect2.value=s.r2; }
+  if(s.r1c) rhymeInput1.value=s.r1c;
+  if(s.r2c) rhymeInput2.value=s.r2c;
+  if(s.ref){ setSeg(refSeg,s.ref); refLyrics.classList.toggle('hidden',s.ref!=='是'); }
+  if(s.refText) refLyrics.value=s.refText;
+  handleSubthemeInput();
+  handleRhyme();
+}
+
+/* ====== 進場動畫 ====== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}),{threshold:.08});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+
+/* ====== 啟動 ====== */
+renderShelf(); renderCatalog();
+musicStyle.placeholder=languageSpecificPlaceholders['中'];
+populateRhymes();
+restore();
+renderChips();
+updatePreview();
+booting = false;
+</script>
+</body>
+</html>
